@@ -416,17 +416,6 @@ def enviar_restaurantes_2(limite: int = 150) -> int:
     return enviados
 
 
-def _resumen_propuesta(nombre: str) -> str:
-    """La propuesta de contabilidad, en el primer correo (Edison 29-nov-2026:
-    «hay que enviarle todo, la propuesta, todo»). Mismo texto y precio del
-    correo de propuesta que antes solo salía cuando escribían por WhatsApp."""
-    return (f'<p>📌 <b>Nuestra propuesta para {nombre}:</b> <b>Plan Empresa Nueva por $875.000 al mes</b> '
-            '(medio salario mínimo; cada año sube lo mismo que el mínimo), con el montaje incluido y '
-            'nómina electrónica a $25.000 por empleado si la necesitan. La renta (una mensualidad) y la '
-            'exógena (otra mensualidad) se cobran aparte. Y a medida que tu empresa crece, nosotros '
-            'crecemos con ella.</p>')
-
-
 def plantilla(p: Prospecto) -> tuple[str, str]:
     if es_restaurante(p):
         return plantilla_restaurante(p)
@@ -466,13 +455,11 @@ def plantilla(p: Prospecto) -> tuple[str, str]:
 </ul>
 <p>En <b>Tributando</b> te damos todo en un solo lugar:</p>
 <ul style="padding-left:18px">
-<li>📒 <b>Contabilidad e impuestos</b>: te llevamos la contabilidad del negocio en la nube, alimentada sola con tus facturas de la DIAN, y un contador la revisa y presenta tus declaraciones.</li>
+<li>📒 <b>Contabilidad e impuestos</b>: te llevamos la contabilidad del negocio en la nube, alimentada sola con tus facturas de la DIAN, y un contador la revisa y presenta tus declaraciones. Responde este correo y te cuento cuánto cuesta para {negocio}.</li>
 <li>📄 <b>Facturación electrónica</b>: te habilitamos ante la DIAN y facturas desde el celular. <b>$230.000 al año</b> con hasta 120 documentos (facturas, notas y documentos soporte). <b>Las primeras 5 facturas te las regalamos</b> para que la pruebes.</li>
 <li>👥 <b>Nómina electrónica</b> para tus empleados: <b>$25.000 por empleado al mes</b>, con tope de $150.000: de 6 empleados en adelante pagas máximo $150.000.</li>
-</ul>
-{_resumen_propuesta(negocio)}"""
-        return asunto, _envolver(cuerpo, p.email, "Ver la propuesta", url_propuesta(p.email),
-                                 "Ver nuestro portafolio", url_portafolio(p.email))
+</ul>"""
+        return asunto, _envolver(cuerpo, p.email, "Ver nuestro portafolio", url_portafolio(p.email))
     nombre = (p.razon_social or "tu empresa").strip()
     asunto = f"{nombre}: lo que la DIAN le pide a una empresa nueva"
     cuerpo = f"""<p>Hola,</p>
@@ -483,12 +470,10 @@ def plantilla(p: Prospecto) -> tuple[str, str]:
 <li>Presentar las declaraciones que salen en su RUT (IVA, retención en la fuente).</li>
 <li><b>Renovar la matrícula</b> antes del 31 de marzo.</li>
 </ul>
-<p>En <b>Tributando</b> te llevamos la <b>contabilidad en la nube</b>, alimentada sola con tus facturas de la DIAN, la <b>nómina electrónica</b> y los impuestos, con un contador que lo revisa.</p>
-{_resumen_propuesta(nombre.rstrip("."))}
+<p>En <b>Tributando</b> te llevamos la <b>contabilidad en la nube</b>, alimentada sola con tus facturas de la DIAN, la <b>nómina electrónica</b> y los impuestos, con un contador que lo revisa. Responde este correo y te cuento cuánto cuesta para {nombre.rstrip(".")}.</p>
 <p>🧾 <b>Prueba la factura electrónica gratis:</b> te habilitamos ante la DIAN y te regalamos tus <b>primeras 5 facturas electrónicas</b>, sin compromiso.</p>
 """
-    return asunto, _envolver(cuerpo, p.email, "Ver la propuesta", url_propuesta(p.email),
-                             "Ver nuestro portafolio", url_portafolio(p.email))
+    return asunto, _envolver(cuerpo, p.email, "Ver nuestro portafolio", url_portafolio(p.email))
 
 
 # ---------------------------------------------------------------- envío
