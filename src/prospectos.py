@@ -455,11 +455,10 @@ def plantilla(p: Prospecto) -> tuple[str, str]:
 </ul>
 <p>En <b>Tributando</b> te damos todo en un solo lugar:</p>
 <ul style="padding-left:18px">
+<li>📒 <b>Contabilidad e impuestos</b>: te llevamos la contabilidad del negocio en la nube, alimentada sola con tus facturas de la DIAN, y un contador la revisa y presenta tus declaraciones. Responde este correo y te cuento cuánto cuesta para {negocio}.</li>
 <li>📄 <b>Facturación electrónica</b>: te habilitamos ante la DIAN y facturas desde el celular. <b>$230.000 al año</b> con hasta 120 documentos (facturas, notas y documentos soporte). <b>Las primeras 5 facturas te las regalamos</b> para que la pruebes.</li>
 <li>👥 <b>Nómina electrónica</b> para tus empleados: <b>$25.000 por empleado al mes</b>, con tope de $150.000: de 6 empleados en adelante pagas máximo $150.000.</li>
-<li>📒 <b>Contabilidad e impuestos</b> en la nube, con un contador que los revisa.</li>
-</ul>
-<p>Responde este correo y te cuento cuánto cuesta la contabilidad para {negocio}.</p>"""
+</ul>"""
         return asunto, _envolver(cuerpo, p.email, "Ver nuestro portafolio", url_portafolio(p.email))
     nombre = (p.razon_social or "tu empresa").strip()
     asunto = f"{nombre}: lo que la DIAN le pide a una empresa nueva"

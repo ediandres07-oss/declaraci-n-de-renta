@@ -66,6 +66,30 @@ def _emails_contadores() -> set:
     return cont
 
 
+def _pruebas_vencidas() -> set:
+    """Correos a los que YA se les venció la prueba gratis del Lector y no
+    tienen un plan pagado activo. Regla de Edison (29-nov-2026): a esos no se
+    les vuelve a escribir, igual que a los que se dieron de baja."""
+    hoy = date.today()
+    pagados, vencidos = set(), set()
+    for s in SuscripcionLector.query.all():
+        e = (s.email or "").strip().lower()
+        if not e:
+            continue
+        if s.plan != "prueba" and s.activa:
+            pagados.add(e)
+        elif s.plan == "prueba" and (not s.activa or (s.vence and s.vence < hoy)):
+            vencidos.add(e)
+    return vencidos - pagados
+
+
+def _no_escribir(email: str, vencidos: set) -> bool:
+    """True si a este correo no se le debe mandar nada automático."""
+    from src.prospectos import esta_de_baja
+    e = (email or "").strip().lower()
+    return (not e) or e in vencidos or esta_de_baja(e)
+
+
 def destinatarios_campana(publico: str = "personas", emails=None) -> list[str]:
     """Correos únicos para una campaña, ya segmentados y sin duplicar:
       - 'personas'  → personas naturales (usuarios registrados MENOS contadores)
@@ -123,7 +147,8 @@ def destinatarios_campana(publico: str = "personas", emails=None) -> list[str]:
                 e = u.email.strip().lower()
                 if e not in cont:
                     correos.add(e)
-    return sorted(c for c in correos if not _es_propio(c))
+    vencidos = _pruebas_vencidas()
+    return sorted(c for c in correos if not _es_propio(c) and not _no_escribir(c, vencidos))
 
 
 def _telegram_enviar(texto: str) -> bool:
@@ -526,8 +551,9 @@ def onboarding_lector() -> int:
                        SuscripcionLector.activa.is_(True)).all() if r.email}
 
     enviados = 0
+    vencidos = _pruebas_vencidas()
     for s in SuscripcionLector.query.filter_by(plan="prueba").all():
-        if not s.email or not s.creado or s.email in pagados:
+        if not s.email or not s.creado or s.email in pagados or _no_escribir(s.email, vencidos):
             continue
         dias = (hoy_utc - s.creado.date()).days
         hechos = {h for h in (s.onboarding or "").split(",") if h}
@@ -630,8 +656,9 @@ def recuperacion_leads() -> int:
 
     prioridad = {"venc3": 0, "venc10": 1, "d1": 2, "d3": 3}
     enviados = 0
+    vencidos = _pruebas_vencidas()
     for lead in LeadExogena.query.all():
-        if not lead.email or not lead.creado or lead.email in pagaron:
+        if not lead.email or not lead.creado or lead.email in pagaron or _no_escribir(lead.email, vencidos):
             continue
         dias = (hoy_utc - lead.creado.date()).days
         hechos = {h for h in (lead.onboarding or "").split(",") if h}
