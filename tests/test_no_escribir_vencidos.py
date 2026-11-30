@@ -18,7 +18,7 @@ def test_campana_excluye_vencidos_y_bajas():
         hoy = date.today()
 
         def sub(nombre, plan, vence, activa=True):
-            return SuscripcionLector(licencia=pref + nombre, email=f"{pref}{nombre}@test.co",
+            return SuscripcionLector(licencia=pref + nombre, email=f"{pref}{nombre}@clientereal.com.co",
                                      plan=plan, activa=activa, vence=vence, creado=datetime.utcnow())
         db.session.add_all([
             sub("vigente", "prueba", hoy + timedelta(days=10)),
@@ -26,17 +26,17 @@ def test_campana_excluye_vencidos_y_bajas():
             sub("pagado", "pro_mensual", hoy + timedelta(days=20)),
             sub("baja", "prueba", hoy + timedelta(days=10)),
             # se le venció la prueba pero después pagó → sí se le escribe
-            SuscripcionLector(licencia=pref + "volvio_p", email=f"{pref}volvio@test.co", plan="prueba",
+            SuscripcionLector(licencia=pref + "volvio_p", email=f"{pref}volvio@clientereal.com.co", plan="prueba",
                               activa=True, vence=hoy - timedelta(days=40), creado=datetime.utcnow()),
-            SuscripcionLector(licencia=pref + "volvio_ok", email=f"{pref}volvio@test.co", plan="pro_mensual",
+            SuscripcionLector(licencia=pref + "volvio_ok", email=f"{pref}volvio@clientereal.com.co", plan="pro_mensual",
                               activa=True, vence=hoy + timedelta(days=20), creado=datetime.utcnow()),
         ])
-        db.session.add(BajaCorreo(email=f"{pref}baja@test.co"))
+        db.session.add(BajaCorreo(email=f"{pref}baja@clientereal.com.co"))
         db.session.commit()
 
         dest = set(gerente.destinatarios_campana("contadores"))
-        assert f"{pref}vigente@test.co" in dest
-        assert f"{pref}pagado@test.co" in dest
-        assert f"{pref}volvio@test.co" in dest
-        assert f"{pref}vencida@test.co" not in dest
-        assert f"{pref}baja@test.co" not in dest
+        assert f"{pref}vigente@clientereal.com.co" in dest
+        assert f"{pref}pagado@clientereal.com.co" in dest
+        assert f"{pref}volvio@clientereal.com.co" in dest
+        assert f"{pref}vencida@clientereal.com.co" not in dest
+        assert f"{pref}baja@clientereal.com.co" not in dest
