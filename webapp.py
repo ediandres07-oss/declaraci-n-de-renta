@@ -861,8 +861,12 @@ def asesor_responder():
     if not hist or hist[-1]["rol"] != "user":
         return jsonify({"respuesta": ""})
     from src import asesor_empresas as _ases
+    # 6-dic-2026: la bandeja del 333 es la línea COMERCIAL: quien escribe ahí es un negocio que
+    # pregunta por nuestros servicios, no un contador (a un dueño de ferretería que pedía
+    # contabilidad, el bot de contadores lo mandó a la calculadora de renta).
+    solo_empresas = str(d.get("contexto") or "empresa") == "empresa"
     try:
-        if _ases.es_empresa(remitente, hist[-1]["texto"]):
+        if solo_empresas or _ases.es_empresa(remitente, hist[-1]["texto"]):
             r = _ases.generar(hist, remitente, IA_CFG)
         else:
             r = responder_ia(hist, IA_CFG, contexto="contador")
