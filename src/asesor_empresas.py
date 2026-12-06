@@ -164,13 +164,16 @@ def _quien_wa(remitente: str) -> str:
     return f"+{remitente}" if remitente.isdigit() else f"usuario {remitente}"
 
 
-def generar(historial: list, remitente: str, cfg: dict) -> str:
-    """Respuesta del asesor para este chat (y las acciones que pida)."""
+def generar(historial: list, remitente: str, cfg: dict, marcas_out: set | None = None) -> str:
+    """Respuesta del asesor para este chat (y las acciones que pida).
+    `marcas_out`: si se pasa, se llena con las marcas que puso el modelo (EDISON, LLAMADA…)."""
     Prospecto, WaProspecto, db = _modelos()
     p, seguro = identificar(remitente, historial)
     primero = len([h for h in historial if h.get("rol") == "user"]) == 1
     respuesta = _llamar_modelo(historial, PROMPT + _contexto(p, seguro), cfg) or ""
     marcas = set(re.findall(r"\[\[(PROPUESTA|LLAMADA|EDISON)\]\]", respuesta))
+    if marcas_out is not None:
+        marcas_out.update(marcas)
     respuesta = re.sub(r"\s*\[\[(PROPUESTA|LLAMADA|EDISON)\]\]\s*", " ", respuesta).strip()
     quien = f"{p.razon_social} (NIT {p.nit}, {p.email})" if p else "empresa sin identificar"
     if primero:

@@ -865,14 +865,19 @@ def asesor_responder():
     # pregunta por nuestros servicios, no un contador (a un dueño de ferretería que pedía
     # contabilidad, el bot de contadores lo mandó a la calculadora de renta).
     solo_empresas = str(d.get("contexto") or "empresa") == "empresa"
+    marcas = set()
     try:
         if solo_empresas or _ases.es_empresa(remitente, hist[-1]["texto"]):
-            r = _ases.generar(hist, remitente, IA_CFG)
+            r = _ases.generar(hist, remitente, IA_CFG, marcas_out=marcas)
         else:
             r = responder_ia(hist, IA_CFG, contexto="contador")
     except Exception as ex:                       # noqa: BLE001
         app.logger.warning("asesor/responder: %s", ex)
         r = ""
+    # 6-dic-2026: si el asesor dijo «Edison te responde» (tema fuera del plan) o pidió
+    # llamada, la bandeja manda la respuesta y deja el chat para una persona.
+    if r and marcas & {"EDISON", "LLAMADA"}:
+        r = r.rstrip() + " [[EDISON]]"
     return jsonify({"respuesta": r or ""})
 
 
