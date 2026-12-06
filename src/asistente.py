@@ -292,6 +292,33 @@ def _contexto_usuario(usuario=None, liq=None) -> str:
             "estas cifras son de un BORRADOR y así debes presentarlas):\n" + "\n".join(lineas))
 
 
+def _groq_key() -> str:
+    import os
+    return os.environ.get("GROQ_API_KEY", "").strip().strip('"').strip("'")
+
+
+def _responder_groq(sistema: str, contenidos: list, max_tokens: int) -> str:
+    """Groq (API compatible con OpenAI), plan gratis. Mismo modelo que la app contable."""
+    import json
+    import os
+    import urllib.request
+    modelo = os.environ.get("GROQ_MODELO", "openai/gpt-oss-120b")
+    msgs = [{"role": "system", "content": sistema}] if sistema else []
+    msgs += [{"role": "assistant" if c["role"] == "model" else "user", "content": c["parts"][0]["text"]}
+             for c in contenidos]
+    cuerpo = {"model": modelo, "temperature": 0.4, "max_tokens": max(max_tokens, 800), "messages": msgs}
+    if "gpt-oss" in modelo:
+        cuerpo["reasoning_effort"] = "low"
+    req = urllib.request.Request("https://api.groq.com/openai/v1/chat/completions",
+                                 data=json.dumps(cuerpo).encode("utf-8"),
+                                 headers={"Content-Type": "application/json",
+                                          "Authorization": f"Bearer {_groq_key()}",
+                                          "User-Agent": "tributando/1.0"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        d = json.loads(r.read())
+    return (d["choices"][0]["message"]["content"] or "").strip()
+
+
 def responder(mensajes: list[dict], cfg: dict | None = None,
               usuario=None, liq=None, system_extra: str = "",
               max_tokens: int | None = None, contexto: str = "cliente") -> str:
@@ -351,12 +378,18 @@ def responder(mensajes: list[dict], cfg: dict | None = None,
     # otro —incluido '*-pro'— se fuerza a flash para no disparar cobros.
     _m = (cfg.get("modelo") or "").strip().lower()
     modelo_seguro = _m if (_m and "flash" in _m and "pro" not in _m) else "gemini-2.5-flash"
-    resp = cliente.models.generate_content(
-        model=modelo_seguro,
-        contents=contenidos,
-        config=config,
-    )
-    texto = (resp.text or "").strip()
+    try:
+        resp = cliente.models.generate_content(
+            model=modelo_seguro,
+            contents=contenidos,
+            config=config,
+        )
+        texto = (resp.text or "").strip()
+    except Exception:
+        # 6-dic-2026: Gemini sin saldo (402) o sin cupo (429) → Groq, plan GRATIS.
+        if not _groq_key():
+            raise
+        texto = _responder_groq(system_instruction, contenidos, int(max_tokens or _MAX_TOKENS))
     if not texto:
         texto = ("Perdón, no logré generar una respuesta. ¿Puedes reformular tu pregunta, "
                  "o subir tu exógena en la página para darte el dato exacto?")

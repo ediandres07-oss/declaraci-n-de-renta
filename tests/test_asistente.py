@@ -232,3 +232,33 @@ def test_contexto_no_filtra_nit_ni_patrimonio(parametros):
     ctx = asistente._contexto_usuario(usuario, calcular(datos, parametros))
     assert "900123456" not in ctx
     assert "987" not in ctx
+
+
+def test_si_gemini_no_tiene_saldo_contesta_groq_gratis(monkeypatch):
+    """6-dic-2026: Gemini dio 402 (créditos prepagados agotados) y el asesor quedaba mudo."""
+    import io
+    import json as _json
+    import urllib.request as _ur
+    captura = {}
+    _mock_gemini(monkeypatch, captura)
+    sysmod = __import__("sys").modules
+
+    class _Falla:
+        def generate_content(self, **kw):
+            raise RuntimeError("402 RESOURCE_EXHAUSTED")
+    sysmod["google.genai"].Client = lambda api_key=None: types.SimpleNamespace(models=_Falla())
+    msgs = [{"rol": "user", "texto": "¿Cuánto cuesta la contabilidad?"}]
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    with pytest.raises(RuntimeError):
+        asistente.responder(msgs, _cfg_activa())                 # sin Groq: el error sigue
+    enviado = {}
+
+    def _urlopen(req, timeout=0):
+        enviado.update(url=req.full_url, cuerpo=_json.loads(req.data), auth=req.headers.get("Authorization"))
+        return io.BytesIO(_json.dumps({"choices": [{"message": {"content": "Respuesta de Groq."}}]}).encode())
+    monkeypatch.setattr(_ur, "urlopen", _urlopen)
+    monkeypatch.setenv("GROQ_API_KEY", "gsk-prueba")
+    assert asistente.responder(msgs, _cfg_activa()) == "Respuesta de Groq."
+    assert enviado["url"].startswith("https://api.groq.com/") and enviado["auth"] == "Bearer gsk-prueba"
+    assert enviado["cuerpo"]["messages"][0]["role"] == "system"
+    assert enviado["cuerpo"]["messages"][-1] == {"role": "user", "content": "¿Cuánto cuesta la contabilidad?"}
