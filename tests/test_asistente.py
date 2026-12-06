@@ -96,6 +96,16 @@ def test_responder_rechaza_si_no_empieza_en_usuario(monkeypatch):
         asistente.responder([{"rol": "assistant", "texto": "hola"}], _cfg_activa())
 
 
+def test_responder_descarta_nuestro_saludo_del_comienzo(monkeypatch):
+    """6-dic-2026: el chat del 333 empezaba con la bienvenida automática y el bot quedaba mudo."""
+    captura = {}
+    _mock_gemini(monkeypatch, captura)
+    asistente.responder([{"rol": "assistant", "texto": "¡Hola! Gracias por escribir"},
+                         {"rol": "assistant", "texto": "Fuera de horario"},
+                         {"rol": "user", "texto": "Tengo una ferretería"}], _cfg_activa())
+    assert [m["role"] for m in captura["contents"]] == ["user"]
+
+
 def test_responder_falla_si_inactivo():
     with pytest.raises(RuntimeError):
         asistente.responder([{"rol": "user", "texto": "hola"}],

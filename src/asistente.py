@@ -343,7 +343,12 @@ def responder(mensajes: list[dict], cfg: dict | None = None,
         texto = (m.get("texto") or "").strip()
         if texto:
             contenidos.append({"role": rol, "parts": [{"text": texto[:2000]}]})
-    if not contenidos or contenidos[0]["role"] != "user":
+    # 6-dic-2026: en el WhatsApp el chat suele arrancar con NUESTRO saludo automático
+    # (o el recorte deja de primero una respuesta nuestra); Gemini exige que empiece el
+    # usuario y el bot quedaba mudo. Se descartan los turnos nuestros del comienzo.
+    while contenidos and contenidos[0]["role"] != "user":
+        contenidos.pop(0)
+    if not contenidos:
         raise ValueError("El primer mensaje debe ser del usuario.")
 
     from google import genai
