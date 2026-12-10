@@ -1549,6 +1549,73 @@ def sas_borrador():
                      download_name="Constitucion_SAS_BORRADOR.pdf")
 
 
+def _dev_datos(d: dict):
+    """Valida lo que manda la página de devoluciones y lo deja listo para calcular."""
+    from datetime import date as _d
+    from src.devoluciones import TIPOS, CALIDADES_IVA
+    tipo = str(d.get("tipo") or "")
+    if tipo not in TIPOS:
+        return None, "Escoge el impuesto."
+    try:
+        venc = _d.fromisoformat(str(d.get("vencimiento") or ""))
+    except ValueError:
+        return None, "Pon la fecha de vencimiento para declarar."
+    try:
+        saldo = int(float(str(d.get("saldo") or "0").replace(".", "").replace(",", "")))
+    except ValueError:
+        return None, "El saldo a favor debe ser un número."
+    if saldo <= 0:
+        return None, "Pon el saldo a favor de la declaración."
+    calidad = str(d.get("calidad_iva") or "")
+    if tipo == "iva" and calidad not in CALIDADES_IVA:
+        return None, "Para IVA escoge la calidad del responsable."
+
+    def si(k):
+        return str(d.get(k) or "").lower() in ("1", "true", "si", "sí", "on")
+
+    datos = {"tipo": tipo, "vencimiento": venc, "saldo": saldo, "calidad_iva": calidad,
+             "periodo": str(d.get("periodo") or "").strip()[:40],
+             "nombre": str(d.get("nombre") or "").strip()[:120],
+             "nit": str(d.get("nit") or "").strip()[:30],
+             "apoderado_nombre": str(d.get("apoderado_nombre") or "").strip()[:120],
+             "apoderado_doc": str(d.get("apoderado_doc") or "").strip()[:30]}
+    for k in ("juridica", "apoderado", "firma", "garantia", "automatica", "arrastre", "cambio_rl"):
+        datos[k] = si(k)
+    return datos, None
+
+
+@app.get("/devoluciones")
+def devoluciones_pagina():
+    """Devolución de saldos a favor (renta e IVA): plazos, requisitos y hoja de ruta en PDF."""
+    from urllib.parse import quote
+    wa = IA_CFG.get("negocio", {}).get("whatsapp") or "573332470715"
+    return render_template("devoluciones.html", whatsapp=wa,
+                           wa_texto=quote("Hola, tengo un saldo a favor en la DIAN y quiero que me tramiten la devolución."))
+
+
+@app.post("/api/devoluciones/plan")
+def devoluciones_plan():
+    from src.devoluciones import calcular
+    datos, err = _dev_datos(request.get_json(silent=True) or {})
+    if err:
+        return jsonify({"error": err}), 400
+    r = calcular(datos)
+    for k in ("vencimiento", "limite", "radica", "estimada"):
+        r[k] = r[k].isoformat() if r[k] else None
+    return jsonify(r)
+
+
+@app.post("/api/devoluciones/pdf")
+def devoluciones_pdf():
+    from src.devoluciones import calcular, generar_pdf
+    datos, err = _dev_datos(request.get_json(silent=True) or {})
+    if err:
+        return jsonify({"error": err}), 400
+    pdf = generar_pdf(datos, calcular(datos))
+    return send_file(io.BytesIO(pdf), mimetype="application/pdf", as_attachment=True,
+                     download_name="Hoja_de_ruta_devolucion.pdf")
+
+
 @app.get("/aliados")
 def aliados():
     """Programa de aliados: 20 %% recurrente para contadores que montan empresas."""
@@ -1583,7 +1650,7 @@ def calendario_2026_publico():
 _URLS_PUBLICAS = ["/", "/contadores/recorrido", "/contabilidad", "/calendario-tributario-2026",
                   "/lector-xml-dian", "/descargar-xml-dian", "/iva-descontable-xml-dian",
                   "/plano-contable-siigo", "/plano-contable-world-office", "/plano-contable-helisa",
-                  "/plano-contable-contai", "/plano-contable-syscafe", "/privacidad"]
+                  "/plano-contable-contai", "/plano-contable-syscafe", "/devoluciones", "/privacidad"]
 
 
 @app.get("/robots.txt")
