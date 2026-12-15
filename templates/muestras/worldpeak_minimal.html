@@ -218,6 +218,27 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .v-intro strong{font:800 clamp(30px,6vw,64px)/1 Inter,system-ui,sans-serif;letter-spacing:.14em;opacity:0;animation:vin 1.1s ease .7s forwards}
 .v-intro.fuera{opacity:0;pointer-events:none}
 @keyframes vin{from{opacity:0;transform:translateY(14px);letter-spacing:.5em}to{opacity:1;transform:none}}
+/* ===== Servicios en 5 categorías, cifras y Nosotros ===== */
+.serv{display:flex;flex-direction:column}
+.serv h3{display:flex;align-items:baseline;gap:10px;line-height:1.2}
+.snum{font:600 13px/1 Inter,sans-serif;color:var(--oro);letter-spacing:.08em}
+.sl{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.sl li{position:relative;padding-left:16px;color:var(--suave);font-size:14.5px;line-height:1.45}
+.sl li::before{content:"";position:absolute;left:0;top:.58em;width:6px;height:6px;border-radius:50%;background:var(--oro)}
+.snota{margin-top:12px;font-size:13.5px;color:var(--azul);font-weight:500}
+.serv span.ir{margin-top:auto;padding-top:14px}
+.cifras{margin-top:28px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--borde);border:1px solid var(--borde);border-radius:20px;overflow:hidden}
+.cifras div{background:#fff;padding:20px 18px}
+.cifras b{display:block;font-size:26px;color:var(--azul);letter-spacing:-.02em;line-height:1.1}
+.cifras span{display:block;margin-top:6px;font-size:13.5px;color:var(--suave);line-height:1.4}
+@media(max-width:900px){.cifras{grid-template-columns:1fr 1fr}.cifras div:last-child{grid-column:1/-1}}
+.nos{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,64px);align-items:start}
+@media(max-width:860px){.nos{grid-template-columns:1fr}}
+.nos h2 em{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;color:var(--azul)}
+.nos-txt{display:grid;gap:14px;color:var(--suave)}
+.nos-lead{font-size:clamp(19px,2vw,23px);line-height:1.45;color:var(--tinta)}
+.nos-cierre{color:var(--tinta);font-weight:600}
+.lema{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(22px,2.4vw,28px);color:var(--oro)}
 @media(max-width:700px){.v-velo{background:linear-gradient(0deg,rgba(14,27,51,.88) 0%,rgba(14,27,51,.55) 55%,rgba(14,27,51,.25) 100%)}.v-cap{top:auto;bottom:max(150px,22%);transform:none;padding-right:26px}.v-ruta{bottom:3%;height:70px;left:2%;right:2%}.v-cap h1,.v-cap h2{font-size:clamp(32px,9vw,44px)}}
 </style>
 </head>
@@ -229,7 +250,7 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1E3A6E"/><path d="M9 13l5 15 6-11 6 11 5-15" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 9c4 1 7 3 9 6" fill="none" stroke="#C9A04B" stroke-width="2" stroke-linecap="round"/></svg>
     <span><b>WORLDPEAK</b><small>Travel Agency</small></span>
   </a>
-  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#destinos">Planes</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a></nav>
+  <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#destinos">Planes</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a></nav>
   <a class="btn btn-azul" href="#cotizar">Cotizar viaje</a>
 </div></header>
 
@@ -251,22 +272,44 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </section>
 
 <section class="sec gris" id="servicios"><div class="env">
-  <div class="cab rv"><div><p class="ceja">Servicios</p><h2>Todo lo que hacemos</h2></div><p>Toque un servicio y le respondemos por WhatsApp.</p></div>
+  <div class="cab rv"><div><p class="ceja">Servicios</p><h2>Descubre el mundo a tu manera</h2></div><p>Diseñamos experiencias para cada tipo de viajero, desde escapadas cercanas hasta grandes travesías internacionales.</p></div>
   <div class="servicios">
     {% set servicios = [
-      ('Vuelos', 'Tiquetes nacionales e internacionales con la mejor ruta.', '<path d="M2 16l20-6-2-2-7 2-5-6-2 1 3 6-5 2-2-2-1 1z"/>'),
-      ('Alojamiento', 'Hoteles, Airbnb y glamping para cada destino y presupuesto.', '<path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/>'),
-      ('Paquetes', 'Vuelos, hotel, traslados y tours en un solo plan.', '<path d="M3 7h18v13H3zM8 7V4h8v3"/>'),
-      ('Experiencias', 'Tours, experiencias personalizadas y entretenimiento en cada destino.', '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
-      ('Salidas garantizadas', 'Viajes en grupo con fecha confirmada para 2027.', '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'),
-      ('Asesoría de viaje', 'Le ayudamos a escoger destino, fechas y presupuesto.', '<path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/>'),
+      ('Vuelos y tiquetes', ['Tiquetes aéreos nacionales e internacionales.', 'Asesoría en rutas y conexiones.', 'Búsqueda de alternativas según presupuesto y fechas.'], '', '<path d="M2 16l20-6-2-2-7 2-5-6-2 1 3 6-5 2-2-2-1 1z"/>'),
+      ('Alojamiento', ['Hoteles.', 'Airbnb y viviendas turísticas.', 'Glamping.'], '', '<path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/>'),
+      ('Paquetes turísticos', ['Paquetes regionales (tours en Medellín y Bogotá).', 'Paquetes nacionales.', 'Paquetes internacionales.', 'Planes individuales, familiares y grupales.', 'Viajes personalizados y salidas programadas.'], '', '<path d="M3 7h18v13H3zM8 7V4h8v3"/>'),
+      ('Entretenimiento, recreación y experiencias', ['Parques temáticos y de diversiones.', 'Cines y actividades de entretenimiento.', 'Restaurantes y experiencias gastronómicas.', 'Spas y experiencias de bienestar.', 'Actividades recreativas y planes especiales.', 'Experiencias culturales, gastronómicas y de aventura.', 'Planes diseñados según los gustos del viajero.'], 'Acceso a beneficios, promociones y experiencias a través de nuestros aliados comerciales.', '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+      ('Transporte y traslados', ['Transporte puerta a puerta.', 'Traslados aeropuerto–hotel–aeropuerto.', 'Traslados privados y grupales, según disponibilidad.'], '', '<rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>'),
+      ('Trámite de pasaporte y visa', ['Asesoría de principio a fin.'], '', '<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>'),
     ] %}
-    {% for t, d, ic in servicios %}
+    {% for t, items, nota, ic in servicios %}
     <a class="serv rv" href="https://wa.me/573234972854?text={{ ('Hola WorldPeak, quiero información de ' ~ t|lower)|urlencode }}" data-wa="{{ 'Hola WorldPeak, quiero información de ' ~ t|lower }}" target="_blank" rel="noopener">
       <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{{ ic|safe }}</svg></div>
-      <h3>{{ t }}</h3><p>{{ d }}</p><span class="ir">Consultar →</span>
+      <h3><span class="snum">{{ '%02d'|format(loop.index) }}</span>{{ t }}</h3>
+      <ul class="sl">{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>
+      {% if nota %}<p class="snota">{{ nota }}</p>{% endif %}
+      <span class="ir">Consultar →</span>
     </a>
     {% endfor %}
+  </div>
+  <div class="cifras rv">
+    <div><b>+50</b><span>destinos nacionales en Colombia</span></div>
+    <div><b>+200</b><span>planes internacionales, completos o circuitos</span></div>
+    <div><b>+20</b><span>planes a nivel regional</span></div>
+    <div><b>Cruceros</b><span>Caribe con visa, Caribe sin visa y Europa</span></div>
+    <div><b>Aliados</b><span>en entretenimiento, recreación y relajación</span></div>
+  </div>
+</div></section>
+
+<section class="sec nosotros" id="nosotros"><div class="env nos">
+  <div class="rv"><p class="ceja">Nosotros</p><h2>Somos WorldPeak <em>Travel Agency</em></h2></div>
+  <div class="nos-txt rv">
+    <p class="nos-lead">En WorldPeak Travel Agency creemos que viajar es mucho más que conocer un destino: es vivir experiencias, descubrir nuevas culturas, compartir momentos y crear recuerdos inolvidables.</p>
+    <p>Somos una agencia de viajes que ofrece soluciones turísticas integrales, conectando a nuestros viajeros con destinos regionales, nacionales e internacionales.</p>
+    <p>Contamos con servicios de vuelos, alojamiento, paquetes turísticos, tours, experiencias personalizadas, transporte y entretenimiento.</p>
+    <p>Nos caracterizamos por brindar asesoría cercana, atención personalizada y alternativas adaptadas a los gustos, sueños y presupuesto de cada viajero.</p>
+    <p class="nos-cierre">No queremos ser una agencia más. Queremos ser ese aliado que te acompaña a convertir tus planes en experiencias reales.</p>
+    <p class="lema">Descubre. Viaja. Conecta.</p>
   </div>
 </div></section>
 
