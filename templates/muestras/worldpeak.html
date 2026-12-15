@@ -361,6 +361,28 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
 .lema{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);color:var(--claro);letter-spacing:-.01em}
 .rnt-menu{font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:6px 11px;border-radius:999px;border:1px solid currentColor;opacity:.85;white-space:nowrap}
 @media(max-width:900px){.rnt-menu{display:none}}
+.aliados-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media(max-width:1060px){.aliados-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.aliados-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:460px){.aliados-grid{grid-template-columns:1fr}}
+.aliado-cat{border:1px solid var(--borde);border-radius:var(--r-l);background:#fff;padding:22px 20px}
+.aliado-cat h3{font-size:19px;line-height:1.2;margin-bottom:16px}
+.aliado-cat .logos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.aliado-cat .logos span{aspect-ratio:1;border:1.5px dashed color-mix(in srgb,var(--prim) 28%,#ddd);border-radius:12px;display:grid;place-items:center;font-size:11.5px;font-weight:600;color:#9A9DA4;background:var(--papel)}
+.aliado-cat p{margin-top:14px;font-size:13.5px;color:var(--suave)}
+.pass{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 48px;align-items:center;background:var(--noche);color:#fff;border-radius:var(--r-xl);padding:clamp(30px,5vw,60px);position:relative;overflow:hidden;isolation:isolate}
+.pass::before{content:"";position:absolute;width:700px;height:700px;right:-260px;top:-320px;z-index:-1;background:radial-gradient(closest-side,color-mix(in srgb,var(--claro) 35%,transparent),transparent)}
+.pass .ceja{color:var(--claro)}
+.pass h2 em{font-style:normal;color:var(--claro)}
+.pass .lead{color:#B9BCC4;margin-top:16px}
+.pass .btn{grid-column:1;justify-self:start}
+.pass-tarjeta{grid-column:2;grid-row:1 / span 2;justify-self:center;width:min(320px,100%);aspect-ratio:1.6;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;background:linear-gradient(135deg,#F3D99A 0%,var(--claro) 45%,#8C6A2B 100%);color:#121316;box-shadow:0 30px 60px -25px rgba(212,175,97,.6);transform:rotate(-4deg);position:relative}
+.pass-tarjeta .mono{position:absolute;top:20px;left:22px;width:40px;height:40px;border-radius:12px;background:#121316;color:var(--claro);display:grid;place-items:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:20px}
+.pass-tarjeta b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;letter-spacing:.04em}
+.pass-tarjeta small{font-size:13px;font-weight:600;opacity:.75}
+@media(max-width:800px){.pass{grid-template-columns:1fr}.pass-tarjeta{grid-column:1;grid-row:auto}}
+@media(min-width:901px) and (max-width:1360px){.links{gap:16px;font-size:14.5px}.nav .env{gap:14px}}
+@media(min-width:901px) and (max-width:1120px){.logo b span{display:none}}
 .wa-fondo{position:fixed;inset:0;z-index:90;background:rgba(10,20,40,.5);display:none;align-items:center;justify-content:center;padding:18px}
 .wa-fondo.on{display:flex}
 .wa-caja{position:relative;background:#fff;border-radius:24px;padding:28px 22px 22px;width:min(340px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 30px 70px -30px rgba(10,20,40,.55)}
@@ -387,6 +409,8 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
       <a href="#servicios">Servicios</a>
       <a href="#destinos">Destinos</a>
       <a href="#nosotros">Nosotros</a>
+      <a href="#aliados">Aliados</a>
+      <a href="#pass">WorldPeak Pass</a>
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#preguntas">Preguntas</a>
       <span class="rnt-menu">RNT 305597</span>
@@ -605,6 +629,46 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
   </div>
 </section>
 
+<section id="aliados" class="seccion">
+  <div class="env">
+    <div class="cabeza">
+      <div class="rv"><p class="ceja">Aliados</p><h2>Nuestros aliados</h2></div>
+      <div class="der rv" style="--d:.1s">
+        <p class="lead">Hoteles, alojamientos, agencias, restaurantes y lugares de entretenimiento que trabajan con nosotros para que su viaje sea mejor.</p>
+        <a class="enlace" href="#convenios">¿Quiere ser aliado? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+      </div>
+    </div>
+    {% set aliados = ['Hoteles', 'Airbnb y alojamientos', 'Agencias', 'Restaurantes', 'Entretenimiento y bienestar'] %}
+    <div class="aliados-grid">
+      {% for c in aliados %}
+      <div class="aliado-cat rv" style="--d:{{ '%.2f'|format((loop.index0 % 5) * 0.06) }}s">
+        <h3>{{ c }}</h3>
+        <div class="logos"><span>Logo</span><span>Logo</span><span>Logo</span></div>
+        <p>Próximamente: aliados y servicios.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="pass" class="seccion" style="padding-top:0">
+  <div class="env">
+    <div class="pass rv">
+      <div>
+        <p class="ceja">Fidelización</p>
+        <h2>WorldPeak <em>Pass</em></h2>
+        <p class="lead">Nuestro plan de fidelización para los viajeros que ya han viajado con nosotros. Muy pronto le contaremos todos los beneficios.</p>
+      </div>
+      <div class="pass-tarjeta" aria-hidden="true">
+        <span class="mono">W</span>
+        <b>WORLDPEAK PASS</b>
+        <small>Viajero frecuente</small>
+      </div>
+      <a class="btn btn-blanco" href="https://wa.me/573234972854?text={{ 'Hola WorldPeak, quiero información de WorldPeak Pass'|urlencode }}" data-wa="Hola WorldPeak, quiero información de WorldPeak Pass" target="_blank" rel="noopener">Quiero saber más <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+    </div>
+  </div>
+</section>
+
 <section id="proceso" class="seccion proceso">
   <div class="env">
     <div class="cabeza">
@@ -761,7 +825,7 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
       </div>
       <div>
         <h4>Navegación</h4>
-        <ul><li><a href="#servicios">Servicios</a></li><li><a href="#destinos">Destinos</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
+        <ul><li><a href="#servicios">Servicios</a></li><li><a href="#destinos">Destinos</a></li><li><a href="#nosotros">Nosotros</a></li><li><a href="#aliados">Aliados</a></li><li><a href="#pass">WorldPeak Pass</a></li><li><a href="#proceso">Cómo trabajamos</a></li><li><a href="#preguntas">Preguntas</a></li></ul>
       </div>
       <div>
         <h4>Contacto</h4>
