@@ -251,7 +251,7 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <span><b>WORLDPEAK</b><small>Travel Agency</small></span>
   </a>
   <nav aria-label="Principal"><a href="#servicios">Servicios</a><a href="#nosotros">Nosotros</a><a href="#destinos">Planes</a><a href="#cotizar">Cotizar</a><a href="#contacto">Contacto</a></nav>
-  <a class="btn btn-azul" href="#cotizar">Cotizar viaje</a>
+  <div style="display:flex;align-items:center;gap:10px"><span class="rnt-menu">RNT 305597</span><a class="btn btn-azul" href="#cotizar">Cotizar viaje</a></div>
 </div></header>
 
 <main>
@@ -509,6 +509,10 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     </div>
     <div class="fila"><label>Salida<input type="date" name="salida"></label><label>Regreso<input type="date" name="regreso"></label></div>
     <div class="fila">
+      <label>Presupuesto por persona<input name="presupuesto" inputmode="numeric" placeholder="Ej: $3.000.000"></label>
+      <label>Tipo de experiencia<select name="experiencia"><option value="">Escoja una</option><option>Descanso y playa</option><option>Cultural</option><option>Gastronómica</option><option>Aventura</option><option>Bienestar y spa</option><option>Parques y diversión</option><option>Crucero</option><option>Viaje empresarial</option><option>Otra</option></select></label>
+    </div>
+    <div class="fila">
       <label>Adultos<div class="cont"><button type="button" data-p="-1" aria-label="Menos adultos">−</button><input type="number" name="adultos" value="2" min="1" max="30"><button type="button" data-p="1" aria-label="Más adultos">+</button></div></label>
       <label>Niños<div class="cont"><button type="button" data-p="-1" aria-label="Menos niños">−</button><input type="number" name="ninos" value="0" min="0" max="20"><button type="button" data-p="1" aria-label="Más niños">+</button></div></label>
     </div>
@@ -518,6 +522,34 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <button class="btn btn-azul" type="submit" style="justify-self:start">Enviar por WhatsApp →</button>
   </form>
 </div></section>
+
+<section class="sec" id="convenios"><div class="env cotiza">
+  <div>
+    <p class="ceja">Convenios</p><h2>¿Tiene un hotel, restaurante u otro establecimiento?</h2>
+    <p style="color:var(--suave);margin-top:14px">Hoteles, restaurantes y otros establecimientos interesados en trabajar con nosotros pueden escribirnos aquí. La solicitud nos llega por WhatsApp.</p>
+  </div>
+  <form class="rv" id="convenio" novalidate>
+    <div class="fila">
+      <label>Establecimiento<input name="negocio" placeholder="Nombre del establecimiento" autocomplete="organization"></label>
+      <label>Tipo<select name="tipo"><option>Hotel</option><option>Restaurante</option><option>Transporte</option><option>Parque o atracción</option><option>Spa o bienestar</option><option>Otro</option></select></label>
+    </div>
+    <div class="fila">
+      <label>Ciudad<input name="ciudad" placeholder="Ciudad o municipio"></label>
+      <label>Persona de contacto<input name="contacto" placeholder="Nombre" autocomplete="name"></label>
+    </div>
+    <label>Teléfono<input name="tel" type="tel" placeholder="Celular o WhatsApp" autocomplete="tel"></label>
+    <label>Mensaje<textarea name="msj" placeholder="Cuéntenos qué ofrece y qué convenio le interesa"></textarea></label>
+    <label>Enviar a<select name="wa"><option value="573234972854">WhatsApp 323 497 2854</option><option value="573145689177">WhatsApp 314 568 9177</option></select></label>
+    <button class="btn btn-azul" type="submit" style="justify-self:start">Enviar por WhatsApp →</button>
+  </form>
+</div></section>
+<script>
+(function(){ var f=document.getElementById('convenio'); if(!f) return;
+  f.addEventListener('submit',function(e){ e.preventDefault(); var d=new FormData(f), v=function(k){ return (d.get(k)||'').trim(); };
+    var t='Hola WorldPeak, quiero hacer un convenio:\n• Establecimiento: '+(v('negocio')||'—')+' ('+v('tipo')+')'+(v('ciudad')?'\n• Ciudad: '+v('ciudad'):'')+(v('contacto')?'\n• Contacto: '+v('contacto'):'')+(v('tel')?'\n• Teléfono: '+v('tel'):'')+(v('msj')?'\n• Mensaje: '+v('msj'):'');
+    window.open('https://wa.me/'+(f.wa.value||'573234972854')+'?text='+encodeURIComponent(t),'_blank'); });
+})();
+</script>
 
 <section class="sec" id="contacto"><div class="env">
   <div class="cab rv"><div><p class="ceja">Contacto</p><h2>Hablemos</h2></div><p>Medellín, Antioquia.</p></div>
@@ -535,7 +567,14 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   <span>En cumplimiento de la Ley 679 de 2001, rechazamos la explotación y el abuso sexual de niñas, niños y adolescentes.</span>
 </div></footer>
 
-<a class="flotante" href="https://wa.me/573234972854?text={{ 'Hola WorldPeak'|urlencode }}" data-wa="Hola WorldPeak" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.2-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.3z"/></svg></a>
+<a class="flotante" data-n="323" href="https://wa.me/573234972854?text={{ 'Hola WorldPeak'|urlencode }}" target="_blank" rel="noopener" aria-label="WhatsApp 323 497 2854"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.2-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.3z"/></svg></a>
+<a class="flotante f2" data-n="314" href="https://wa.me/573145689177?text={{ 'Hola WorldPeak'|urlencode }}" target="_blank" rel="noopener" aria-label="WhatsApp 314 568 9177"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.2-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-3.3-.8-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.8-.1 1.3z"/></svg></a>
+<style>
+.flotante.f2{bottom:86px}
+.flotante::after{content:attr(data-n);position:absolute;top:-6px;left:-8px;background:#fff;color:#128C4A;font:700 11px/1 Inter,sans-serif;padding:4px 6px;border-radius:999px;box-shadow:0 4px 10px -4px rgba(0,0,0,.35)}
+.rnt-menu{font-size:12px;font-weight:600;color:var(--azul);background:#EEF2F9;border-radius:999px;padding:6px 10px;white-space:nowrap}
+@media(max-width:520px){.rnt-menu{display:none}}
+</style>
 
 <div class="wa-fondo" id="waElige" role="dialog" aria-modal="true" aria-label="Escoger WhatsApp"><div class="wa-caja">
   <button type="button" class="wa-x" aria-label="Cerrar">×</button>
@@ -572,7 +611,7 @@ footer .env{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     p.addEventListener('scroll',function(){ var k=Math.round(p.scrollLeft/p.clientWidth); ds.forEach(function(d,i){ d.classList.toggle('on',i===k); }); },{passive:true}); });
   var f=document.getElementById('cotizador'), res=document.getElementById('resumen');
   function fecha(v){ if(!v) return ''; var p=v.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
-  function leer(){ var d=new FormData(f); return {n:(d.get('nombre')||'').trim(), dest:d.get('destino'), s:d.get('salida'), r:d.get('regreso'), a:+d.get('adultos')||0, k:+d.get('ninos')||0, m:(d.get('mensaje')||'').trim()}; }
+  function leer(){ var d=new FormData(f); return {n:(d.get('nombre')||'').trim(), dest:d.get('destino'), s:d.get('salida'), r:d.get('regreso'), a:+d.get('adultos')||0, k:+d.get('ninos')||0, m:(d.get('mensaje')||'').trim(), pr:(d.get('presupuesto')||'').trim(), ex:d.get('experiencia')||''}; }
   function pintar(){ var x=leer(), no='';
     if(x.s&&x.r){ var dn=Math.round((new Date(x.r)-new Date(x.s))/864e5); if(dn>0) no=' · '+dn+(dn===1?' noche':' noches'); }
     var v=x.a+x.k; res.innerHTML='<b>'+x.dest+'</b>'+(x.s?' · '+fecha(x.s)+(x.r?' al '+fecha(x.r):''):'')+no+' · '+v+(v===1?' viajero':' viajeros'); }
@@ -594,7 +633,7 @@ document.querySelectorAll('[data-opciones]').forEach(function(b){ var m=document
   addEventListener('keydown',function(e){ if(e.key==='Escape') document.querySelectorAll('.opc-fondo.on').forEach(function(m){m.classList.remove('on')}); });
   f.addEventListener('input',pintar); f.addEventListener('change',pintar); pintar();
   f.addEventListener('submit',function(e){ e.preventDefault(); var x=leer();
-    var t='Hola WorldPeak, quiero cotizar un viaje:\n• Destino: '+x.dest+(x.s?'\n• Salida: '+fecha(x.s):'')+(x.r?'\n• Regreso: '+fecha(x.r):'')+'\n• Viajeros: '+x.a+' adulto(s)'+(x.k?' y '+x.k+' niño(s)':'')+(x.m?'\n• Comentarios: '+x.m:'')+(x.n?'\nMi nombre es '+x.n+'.':'');
+    var t='Hola WorldPeak, quiero cotizar un viaje:\n• Destino: '+x.dest+(x.s?'\n• Salida: '+fecha(x.s):'')+(x.r?'\n• Regreso: '+fecha(x.r):'')+'\n• Viajeros: '+x.a+' adulto(s)'+(x.k?' y '+x.k+' niño(s)':'')+(x.pr?'\n• Presupuesto por persona: '+x.pr:'')+(x.ex?'\n• Tipo de experiencia: '+x.ex:'')+(x.m?'\n• Comentarios: '+x.m:'')+(x.n?'\nMi nombre es '+x.n+'.':'');
     window.open('https://wa.me/'+(f.wa.value||'573234972854')+'?text='+encodeURIComponent(t),'_blank'); });
 })();
 </script>
