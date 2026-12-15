@@ -337,6 +337,36 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
 .resumen{border:1px dashed rgba(212,175,97,.5);border-radius:14px;padding:12px 14px;color:#E9DDBF;font-size:14.5px;background:rgba(212,175,97,.07)}
 .resumen b{color:#F3D99A}
 @media(prefers-reduced-motion:reduce){.btn-prim::after{animation:none}}
+/* ===== Cambios de Emily: servicios en 6 categorías, Nosotros, RNT, selector de WhatsApp ===== */
+.serv6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.serv6{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.serv6{grid-template-columns:1fr}}
+.serv{display:flex;flex-direction:column;padding:26px 24px;border:1px solid var(--borde);border-radius:var(--r-l);background:#fff;text-decoration:none;color:var(--tinta);transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.serv:hover{transform:translateY(-6px);border-color:var(--claro);box-shadow:0 0 0 2px var(--claro),0 24px 50px -30px rgba(30,58,110,.5)}
+.serv-arriba{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.serv-arriba i{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--tinte);color:var(--prim)}
+.serv .num{font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--claro)}
+.serv h3{font-size:clamp(21px,1.8vw,25px);line-height:1.15;margin-bottom:14px}
+.serv ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.serv li{position:relative;padding-left:16px;color:var(--suave);font-size:15px;line-height:1.45}
+.serv li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--claro)}
+.snota{margin-top:14px;font-size:14px;color:var(--prim);font-weight:500}
+.serv .ir{margin-top:auto;padding-top:18px;font-weight:700;color:var(--prim);font-size:15px}
+.cifras-wp .env{grid-template-columns:repeat(5,1fr)}
+.cifras-wp b{font-size:clamp(28px,3.2vw,46px)}
+@media(max-width:900px){.cifras-wp .env{grid-template-columns:1fr 1fr}.cifras-wp .cifra:nth-child(odd){border-left:0}.cifras-wp .cifra{border-top:1px solid rgba(255,255,255,.08)}.cifras-wp .cifra:last-child{grid-column:1/-1}}
+.nos-txt{display:grid;gap:14px;color:var(--suave)}
+.nos-txt .lead{color:var(--tinta)}
+.nos-cierre{color:var(--tinta);font-weight:700}
+.lema{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(22px,2.2vw,28px);color:var(--claro);letter-spacing:-.01em}
+.rnt-menu{font-size:12.5px;font-weight:700;letter-spacing:.04em;padding:6px 11px;border-radius:999px;border:1px solid currentColor;opacity:.85;white-space:nowrap}
+@media(max-width:900px){.rnt-menu{display:none}}
+.wa-fondo{position:fixed;inset:0;z-index:90;background:rgba(10,20,40,.5);display:none;align-items:center;justify-content:center;padding:18px}
+.wa-fondo.on{display:flex}
+.wa-caja{position:relative;background:#fff;border-radius:24px;padding:28px 22px 22px;width:min(340px,100%);display:grid;gap:12px;text-align:center;box-shadow:0 30px 70px -30px rgba(10,20,40,.55)}
+.wa-caja .ceja{justify-content:center;margin-bottom:4px}
+.wa-caja h3{font-size:22px;margin:0 0 6px}
+.wa-x{position:absolute;top:8px;right:12px;background:transparent;border:0;font-size:26px;cursor:pointer;color:#646A74}
 </style>
 </head>
 <body>
@@ -359,6 +389,7 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
       <a href="#nosotros">Nosotros</a>
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#preguntas">Preguntas</a>
+      <span class="rnt-menu">RNT 305597</span>
       <a class="btn btn-prim" href="#contacto">Cotizar</a>
     </nav>
   </div>
@@ -399,10 +430,11 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
 </section>
 
 <section class="cifras-wp" aria-label="WorldPeak en cifras"><div class="env">
-  <div class="cifra"><b data-hasta="13100" data-pre="+">13.100</b><span>seguidores en Instagram</span></div>
-  <div class="cifra"><b data-hasta="12">12</b><span>destinos nacionales e internacionales</span></div>
-  <div class="cifra"><b>2027</b><span>salidas garantizadas</span></div>
-  <div class="cifra"><b>RNT</b><span>305597 · Registro Nacional de Turismo</span></div>
+  <div class="cifra"><b data-hasta="50" data-pre="+">+50</b><span>destinos nacionales en Colombia</span></div>
+  <div class="cifra"><b data-hasta="200" data-pre="+">+200</b><span>planes internacionales, completos o circuitos</span></div>
+  <div class="cifra"><b data-hasta="20" data-pre="+">+20</b><span>planes a nivel regional</span></div>
+  <div class="cifra"><b>Cruceros</b><span>Caribe con visa, Caribe sin visa y Europa</span></div>
+  <div class="cifra"><b>Aliados</b><span>en entretenimiento, recreación y relajación</span></div>
 </div></section>
 <div class="cinta" aria-hidden="true">
   <div class="pista">
@@ -433,40 +465,30 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
 <section id="servicios" class="seccion">
   <div class="env">
     <div class="cabeza">
-      <div class="rv"><p class="ceja">Nuestros servicios</p><h2>Viaja fácil, seguro y a tu medida</h2></div>
+      <div class="rv"><p class="ceja">Nuestros servicios</p><h2>Descubre el mundo a tu manera</h2></div>
       <div class="der rv" style="--d:.1s">
-        <p class="lead">Le asesoramos desde la idea hasta el regreso: usted nos cuenta a dónde quiere ir y nosotros armamos el viaje.</p>
+        <p class="lead">Diseñamos experiencias para cada tipo de viajero, desde escapadas cercanas hasta grandes travesías internacionales.</p>
         <a class="enlace" href="#contacto">Pedir una cotización <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
       </div>
     </div>
-    <div class="rejilla rej4">
-      <a class="tarjeta rv" style="--d:0.00s" href="#contacto">
-        <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Vuelos" loading="lazy">
-        <div class="arriba"><span class="num">01</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Vuelos</h3><p>Tiquetes nacionales e internacionales, con la mejor ruta para su viaje.</p></div>
+    {% set servicios = [
+      ('Vuelos y tiquetes', ['Tiquetes aéreos nacionales e internacionales.', 'Asesoría en rutas y conexiones.', 'Búsqueda de alternativas según presupuesto y fechas.'], '', '<path d="M2 16l20-6-2-2-7 2-5-6-2 1 3 6-5 2-2-2-1 1z"/>'),
+      ('Alojamiento', ['Hoteles.', 'Airbnb y viviendas turísticas.', 'Glamping.'], '', '<path d="M3 20V8l9-5 9 5v12M9 20v-6h6v6"/>'),
+      ('Paquetes turísticos', ['Paquetes regionales (tours en Medellín y Bogotá).', 'Paquetes nacionales.', 'Paquetes internacionales.', 'Planes individuales, familiares y grupales.', 'Viajes personalizados y salidas programadas.'], '', '<path d="M3 7h18v13H3zM8 7V4h8v3"/>'),
+      ('Entretenimiento, recreación y experiencias', ['Parques temáticos y de diversiones.', 'Cines y actividades de entretenimiento.', 'Restaurantes y experiencias gastronómicas.', 'Spas y experiencias de bienestar.', 'Actividades recreativas y planes especiales.', 'Experiencias culturales, gastronómicas y de aventura.', 'Planes diseñados según los gustos del viajero.'], 'Acceso a beneficios, promociones y experiencias a través de nuestros aliados comerciales.', '<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'),
+      ('Transporte y traslados', ['Transporte puerta a puerta.', 'Traslados aeropuerto–hotel–aeropuerto.', 'Traslados privados y grupales, según disponibilidad.'], '', '<rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/>'),
+      ('Trámite de pasaporte y visa', ['Asesoría de principio a fin.'], '', '<rect x="5" y="2" width="14" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6"/>'),
+    ] %}
+    <div class="serv6">
+      {% for t, items, nota, ic in servicios %}
+      <a class="serv rv" style="--d:{{ '%.2f'|format((loop.index0 % 3) * 0.08) }}s" href="https://wa.me/573234972854?text={{ ('Hola WorldPeak, quiero información de ' ~ t|lower)|urlencode }}" data-wa="{{ 'Hola WorldPeak, quiero información de ' ~ t|lower }}" target="_blank" rel="noopener">
+        <div class="serv-arriba"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{{ ic|safe }}</svg></i><span class="num">{{ '%02d'|format(loop.index) }}</span></div>
+        <h3>{{ t }}</h3>
+        <ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>
+        {% if nota %}<p class="snota">{{ nota }}</p>{% endif %}
+        <span class="ir">Consultar por WhatsApp →</span>
       </a>
-      <a class="tarjeta rv" style="--d:0.08s" href="#contacto">
-        <img src="https://images.unsplash.com/photo-1596436889106-be35e843f974?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Hoteles" loading="lazy">
-        <div class="arriba"><span class="num">02</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Hoteles</h3><p>Alojamiento escogido para cada destino y presupuesto.</p></div>
-      </a>
-      <a class="tarjeta rv" style="--d:0.16s" href="#contacto">
-        <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Paquetes" loading="lazy">
-        <div class="arriba"><span class="num">03</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Paquetes</h3><p>Planes completos con vuelos, hotel y traslados, y salidas garantizadas con fecha fija.</p></div>
-      </a>
-      <a class="tarjeta rv" style="--d:0.24s" href="#contacto">
-        <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Tours y experiencias" loading="lazy">
-        <div class="arriba"><span class="num">04</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Tours y experiencias</h3><p>Excursiones y planes de un día para vivir cada destino.</p></div>
-      </a>
-      
-      
-      
-      
-      
-      
-      
+      {% endfor %}
     </div>
   </div>
 </section>
@@ -557,9 +579,16 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
       <div class="sello"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></i><span><b>Medellín, Antioquia</b><small>RNT 305597</small></span></div>
     </div>
     <div class="rv" style="--d:.1s">
-      <p class="ceja">Quiénes somos</p>
-      <h2>Una agencia de Medellín para viajar sin complicaciones</h2>
-      <p class="lead">Somos WorldPeak Travel Agency: vuelos, hoteles, paquetes y experiencias para que usted viaje fácil, seguro y a su medida. Más de 13 mil viajeros siguen nuestros planes en Instagram.</p>
+      <p class="ceja">Nosotros</p>
+      <h2>Somos WorldPeak Travel Agency</h2>
+      <div class="nos-txt">
+        <p class="lead">En WorldPeak Travel Agency creemos que viajar es mucho más que conocer un destino: es vivir experiencias, descubrir nuevas culturas, compartir momentos y crear recuerdos inolvidables.</p>
+        <p>Somos una agencia de viajes que ofrece soluciones turísticas integrales, conectando a nuestros viajeros con destinos regionales, nacionales e internacionales.</p>
+        <p>Contamos con servicios de vuelos, alojamiento, paquetes turísticos, tours, experiencias personalizadas, transporte y entretenimiento.</p>
+        <p>Nos caracterizamos por brindar asesoría cercana, atención personalizada y alternativas adaptadas a los gustos, sueños y presupuesto de cada viajero.</p>
+        <p class="nos-cierre">No queremos ser una agencia más. Queremos ser ese aliado que te acompaña a convertir tus planes en experiencias reales.</p>
+        <p class="lema">Descubre. Viaja. Conecta.</p>
+      </div>
       <div class="datos">
         <div class="titulo">Datos de la empresa</div>
         <dl>
@@ -674,15 +703,53 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
           <label>Adultos<div class="contador"><button type="button" data-paso="-1" aria-label="Menos adultos">−</button><input type="number" name="adultos" value="2" min="1" max="30"><button type="button" data-paso="1" aria-label="Más adultos">+</button></div></label>
           <label>Niños<div class="contador"><button type="button" data-paso="-1" aria-label="Menos niños">−</button><input type="number" name="ninos" value="0" min="0" max="20"><button type="button" data-paso="1" aria-label="Más niños">+</button></div></label>
         </div>
-        <label>Presupuesto aproximado por persona<select name="presupuesto"><option>Sin definir</option><option>Hasta $1.000.000</option><option>$1.000.000 a $3.000.000</option><option>$3.000.000 a $6.000.000</option><option>Más de $6.000.000</option></select></label>
+        <div class="fila">
+          <label>Presupuesto por persona<select name="presupuesto"><option>Sin definir</option><option>Hasta $1.000.000</option><option>$1.000.000 a $3.000.000</option><option>$3.000.000 a $6.000.000</option><option>Más de $6.000.000</option></select></label>
+          <label>Tipo de experiencia<select name="experiencia"><option value="">Escoja una</option><option>Descanso y playa</option><option>Cultural</option><option>Gastronómica</option><option>Aventura</option><option>Bienestar y spa</option><option>Parques y diversión</option><option>Crucero</option><option>Viaje empresarial</option><option>Otra</option></select></label>
+        </div>
         <label>Comentarios<textarea name="mensaje" rows="3" placeholder="Hotel, plan, celebración especial…"></textarea></label>
+        <label>Enviar a<select name="wa"><option value="573234972854">WhatsApp 323 497 2854</option><option value="573145689177">WhatsApp 314 568 9177</option></select></label>
         <div class="resumen" id="resumen" aria-live="polite"></div>
         <button class="btn btn-prim" type="submit">Enviar por WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></button>
-        <p class="nota">Se abre WhatsApp con su cotización lista para enviar al 323 497 2854.</p>
+        <p class="nota">Se abre WhatsApp con su cotización lista para enviar.</p>
       </form>
     </div>
   </div>
 </section>
+
+<section id="convenios" class="seccion" style="padding-top:0">
+  <div class="env">
+    <div class="contacto">
+      <div class="info rv">
+        <p class="ceja">Convenios</p>
+        <h2 style="font-size:clamp(30px,3.6vw,46px)">¿Tiene un hotel, restaurante u otro establecimiento?</h2>
+        <p class="lead">Hoteles, restaurantes y otros establecimientos interesados en trabajar con nosotros pueden escribirnos aquí. La solicitud nos llega por WhatsApp.</p>
+      </div>
+      <form class="formulario rv" style="--d:.1s" id="convenio" novalidate>
+        <h3>Solicitud de convenio</h3>
+        <div class="fila">
+          <label>Establecimiento<input name="negocio" placeholder="Nombre del establecimiento" autocomplete="organization"></label>
+          <label>Tipo<select name="tipo"><option>Hotel</option><option>Restaurante</option><option>Transporte</option><option>Parque o atracción</option><option>Spa o bienestar</option><option>Otro</option></select></label>
+        </div>
+        <div class="fila">
+          <label>Ciudad<input name="ciudad" placeholder="Ciudad o municipio"></label>
+          <label>Persona de contacto<input name="contacto" placeholder="Nombre" autocomplete="name"></label>
+        </div>
+        <label>Teléfono<input name="tel" type="tel" placeholder="Celular o WhatsApp" autocomplete="tel"></label>
+        <label>Mensaje<textarea name="msj" rows="3" placeholder="Cuéntenos qué ofrece y qué convenio le interesa"></textarea></label>
+        <label>Enviar a<select name="wa"><option value="573234972854">WhatsApp 323 497 2854</option><option value="573145689177">WhatsApp 314 568 9177</option></select></label>
+        <button class="btn btn-prim" type="submit">Enviar por WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></button>
+      </form>
+    </div>
+  </div>
+</section>
+<script>
+(function(){ var f=document.getElementById('convenio'); if(!f) return;
+  f.addEventListener('submit',function(e){ e.preventDefault(); var d=new FormData(f), v=function(k){ return (d.get(k)||'').trim(); };
+    var t='Hola WorldPeak, quiero hacer un convenio:\n• Establecimiento: '+(v('negocio')||'—')+' ('+v('tipo')+')'+(v('ciudad')?'\n• Ciudad: '+v('ciudad'):'')+(v('contacto')?'\n• Contacto: '+v('contacto'):'')+(v('tel')?'\n• Teléfono: '+v('tel'):'')+(v('msj')?'\n• Mensaje: '+v('msj'):'');
+    window.open('https://wa.me/'+(f.wa.value||'573234972854')+'?text='+encodeURIComponent(t),'_blank'); });
+})();
+</script>
 </main>
 
 <footer>
@@ -709,9 +776,25 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
   </div></div>
 </footer>
 
-<a class="flotante" id="flotante" href="https://wa.me/573332470715?text=Hola%20Edison%2C%20quiero%20publicar%20la%20p%C3%A1gina%20web%20de%20WORLDPEAK%20TRAVEL%20AGENCY%20S.A.S" data-clic="sitio_publicar" aria-label="¿La publicamos? Escribir a Tributando por WhatsApp">
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4z"/><path d="M9 8.3c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.6-.5c.2-.2.5-.2.7-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.4.3-2.6-.8-4.6-2.8-5.4-5.4-.3-.9-.1-1.8.3-2.4z"/></svg><span>¿La publicamos?<small>$700.000 + dominio y hosting</small></span>
+<a class="flotante" id="flotante" href="https://wa.me/573234972854?text={{ 'Hola WorldPeak'|urlencode }}" data-wa="Hola WorldPeak" target="_blank" rel="noopener" aria-label="Escribir a WorldPeak por WhatsApp">
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.8a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.3-4.3a8.5 8.5 0 1 1 15.7-4.4z"/><path d="M9 8.3c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.7 1.7c.1.2 0 .5-.1.7l-.5.6c-.1.2-.1.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6 0l.6-.5c.2-.2.5-.2.7-.1l1.7.7c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.6-2.4.3-2.6-.8-4.6-2.8-5.4-5.4-.3-.9-.1-1.8.3-2.4z"/></svg><span>Escríbenos<small>WhatsApp</small></span>
 </a>
+
+<div class="wa-fondo" id="waElige" role="dialog" aria-modal="true" aria-label="Escoger WhatsApp"><div class="wa-caja">
+  <button type="button" class="wa-x" aria-label="Cerrar">×</button>
+  <p class="ceja">WhatsApp</p><h3>¿A cuál número le escribimos?</h3>
+  <a class="btn btn-prim" data-num="573234972854" target="_blank" rel="noopener">323 497 2854</a>
+  <a class="btn btn-prim" data-num="573145689177" target="_blank" rel="noopener">314 568 9177</a>
+</div></div>
+<script>
+(function(){
+  var m=document.getElementById('waElige');
+  document.querySelectorAll('[data-wa]').forEach(function(a){ a.addEventListener('click',function(e){ e.preventDefault(); var txt=a.dataset.wa;
+    m.querySelectorAll('[data-num]').forEach(function(b){ b.href='https://wa.me/'+b.dataset.num+'?text='+encodeURIComponent(txt); }); m.classList.add('on'); }); });
+  m.addEventListener('click',function(e){ if(e.target===m||e.target.classList.contains('wa-x')||e.target.dataset.num) m.classList.remove('on'); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape') m.classList.remove('on'); });
+})();
+</script>
 
 <script>
 (function(){
@@ -755,7 +838,7 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
   var f = document.getElementById('formulario'), res = document.getElementById('resumen');
   function fecha(v){ if(!v) return ''; var p=v.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
   function leer(){ var d=new FormData(f); return {n:(d.get('nombre')||'').trim(), dest:d.get('destino'), s:d.get('salida'), r:d.get('regreso'),
-    a:+d.get('adultos')||0, k:+d.get('ninos')||0, pre:d.get('presupuesto'), m:(d.get('mensaje')||'').trim()}; }
+    a:+d.get('adultos')||0, k:+d.get('ninos')||0, pre:d.get('presupuesto'), ex:d.get('experiencia')||'', m:(d.get('mensaje')||'').trim()}; }
   function pintar(){ var x=leer(), noches='';
     if(x.s&&x.r){ var dn=Math.round((new Date(x.r)-new Date(x.s))/864e5); if(dn>0) noches=' · '+dn+(dn===1?' noche':' noches'); }
     var v=x.a+x.k; res.innerHTML='<b>'+x.dest+'</b>'+(x.s?' · '+fecha(x.s)+(x.r?' al '+fecha(x.r):''):'')+noches+' · '+v+(v===1?' viajero':' viajeros'); }
@@ -765,8 +848,8 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
   f.addEventListener('submit', function(ev){
     ev.preventDefault(); var x=leer();
     var txt='Hola WorldPeak, quiero cotizar un viaje:\n• Destino: '+x.dest+(x.s?'\n• Salida: '+fecha(x.s):'')+(x.r?'\n• Regreso: '+fecha(x.r):'')+
-      '\n• Viajeros: '+x.a+' adulto(s)'+(x.k?' y '+x.k+' niño(s)':'')+'\n• Presupuesto por persona: '+x.pre+(x.m?'\n• Comentarios: '+x.m:'')+(x.n?'\nMi nombre es '+x.n+'.':'');
-    window.open('https://wa.me/573234972854?text='+encodeURIComponent(txt), '_blank');
+      '\n• Viajeros: '+x.a+' adulto(s)'+(x.k?' y '+x.k+' niño(s)':'')+'\n• Presupuesto por persona: '+x.pre+(x.ex?'\n• Tipo de experiencia: '+x.ex:'')+(x.m?'\n• Comentarios: '+x.m:'')+(x.n?'\nMi nombre es '+x.n+'.':'');
+    window.open('https://wa.me/'+(f.wa.value||'573234972854')+'?text='+encodeURIComponent(txt), '_blank');
   });
 })();
 </script>
