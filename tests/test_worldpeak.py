@@ -126,4 +126,4 @@ def test_convenios_solo_con_el_314():
 def test_cinta_con_el_eslogan():
     html = app.test_client().get("/muestra/worldpeak").data.decode()
     cinta = html[html.index('class="cinta"'):html.index("</div>\n</div>", html.index('class="cinta"'))]
-    assert "Descubre. Viaja. Conecta." in cinta and "Tours y experiencias" not in cinta
+    assert "Descubre · Viaja · Conecta" in cinta and "Tours y experiencias" not in cinta
