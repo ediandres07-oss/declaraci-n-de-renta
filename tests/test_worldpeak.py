@@ -121,3 +121,9 @@ def test_convenios_solo_con_el_314():
     html = app.test_client().get("/muestra/worldpeak").data.decode()
     conv = html[html.index('id="convenios"'):html.index("</script>", html.index('id="convenios"'))]
     assert "573145689177" in conv and "573234972854" not in conv and "<select name=\"wa\"" not in conv
+
+
+def test_cinta_con_el_eslogan():
+    html = app.test_client().get("/muestra/worldpeak").data.decode()
+    cinta = html[html.index('class="cinta"'):html.index("</div>\n</div>", html.index('class="cinta"'))]
+    assert "Descubre. Viaja. Conecta." in cinta and "Tours y experiencias" not in cinta
