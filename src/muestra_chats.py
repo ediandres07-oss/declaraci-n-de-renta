@@ -73,6 +73,23 @@ def guardar(slug: str, sesion: str | None, pregunta: str, respuesta: str, pagina
     db.session.commit()
 
 
+# Celular colombiano que el visitante deja en el chat: 3xx xxx xxxx, con o sin +57,
+# espacios, puntos o guiones.
+_RE_CEL = re.compile(r"(?<!\d)(?:\+?57[\s.-]*)?(3\d{2})[\s.-]*(\d{3})[\s.-]*(\d{4})(?!\d)")
+
+
+def whatsapp_de(mensajes: list[dict]) -> str | None:
+    """El último celular que el visitante escribió en la conversación, como «3xx xxx xxxx»."""
+    for m in reversed(mensajes):
+        if m.get("rol") != "user":
+            continue
+        hallados = _RE_CEL.findall(m.get("texto") or "")
+        if hallados:
+            a, b, c = hallados[-1]
+            return f"{a} {b} {c}"
+    return None
+
+
 def _hora_col(dt: datetime | None) -> str:
     if not dt:
         return ""
@@ -96,7 +113,7 @@ def ver_chats(slug):
         primera = next((m["texto"] for m in msgs if m["rol"] == "user"), "")
         chats.append({"id": c.id, "inicio": _hora_col(c.creada), "ultima": _hora_col(c.ultima),
                       "preguntas": sum(1 for m in msgs if m["rol"] == "user"),
-                      "primera": primera, "mensajes": msgs})
+                      "primera": primera, "mensajes": msgs, "whatsapp": whatsapp_de(msgs)})
     html = render_template("muestras/chats_muestra.html", chats=chats, slug=slug,
                            nombre={"worldpeak": "WorldPeak Travel Agency"}.get(slug, slug))
     resp = Response(html, mimetype="text/html")

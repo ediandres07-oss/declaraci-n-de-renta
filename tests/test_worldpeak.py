@@ -96,3 +96,22 @@ def test_sesion_invalida_no_guarda(cli):
                                 "mensajes": [{"rol": "user", "texto": "hola"}]})
     with app.app_context():
         assert mc.MuestraChat.query.filter_by(sesion="<script>").count() == 0
+
+
+def test_whatsapp_del_visitante():
+    u = lambda t: {"rol": "user", "texto": t}
+    assert mc.whatsapp_de([u("Soy Ana, mi WhatsApp es 314 568 9177")]) == "314 568 9177"
+    assert mc.whatsapp_de([u("+57 300-123-4567")]) == "300 123 4567"
+    assert mc.whatsapp_de([u("3001234567"), u("mejor al 3209876543")]) == "320 987 6543"
+    # Precios, fechas o números del asesor no son celulares del visitante.
+    assert mc.whatsapp_de([u("¿Vale $2.430.000?"), {"rol": "assistant", "texto": "Escribe al 323 497 2854"}]) is None
+    assert "número de WhatsApp" in prompt_de("worldpeak")
+
+
+def test_chats_destaca_el_whatsapp(cli):
+    cli.post("/api/chat", json={"contexto": "muestra:worldpeak", "sesion": "prueba-sesion-1",
+                                "mensajes": [{"rol": "user", "texto": "Me llamo Ana, 314 568 9177"}]})
+    with app.app_context():
+        t = mc.token("worldpeak")
+    html = cli.get(f"/muestra/worldpeak/chats?t={t}").data.decode()
+    assert 'href="https://wa.me/573145689177"' in html and "WhatsApp 314 568 9177" in html
