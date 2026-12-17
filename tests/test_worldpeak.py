@@ -127,3 +127,12 @@ def test_cinta_con_el_eslogan():
     html = app.test_client().get("/muestra/worldpeak").data.decode()
     cinta = html[html.index('class="cinta"'):html.index("</div>\n</div>", html.index('class="cinta"'))]
     assert "Descubre · Viaja · Conecta" in cinta and "Tours y experiencias" not in cinta
+
+
+def test_pass_muy_pronto(cli):
+    """WorldPeak Pass como lo pidió Emily: «Algo especial está por llegar…» y botón «Muy pronto»."""
+    html = cli.get("/muestra/worldpeak").get_data(as_text=True)
+    pas = html.split('id="pass"', 1)[1].split("</section>", 1)[0]
+    assert "Algo especial está por llegar" in pas and "experiencia exclusiva para nuestra comunidad" in pas
+    assert 'class="pass-pronto">Muy pronto' in pas and "Descubre · Viaja · Conecta" in pas
+    assert "Quiero saber más" not in pas
