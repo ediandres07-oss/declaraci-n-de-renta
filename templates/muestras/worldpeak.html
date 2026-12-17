@@ -450,6 +450,7 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
 .wp-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .wp-wa{background:#1FA855;color:#fff}
 body.wp-abierto{overflow:hidden}
+.nota-convenio{margin:0;font-size:14px;color:#646A74}
 .ia-aviso{font-size:11.5px;color:#8A8D94;padding:0 14px 10px;margin:0;line-height:1.35}
 </style>
 </head>
@@ -921,7 +922,7 @@ body.wp-abierto{overflow:hidden}
         </div>
         <label>Teléfono<input name="tel" type="tel" placeholder="Celular o WhatsApp" autocomplete="tel"></label>
         <label>Mensaje<textarea name="msj" rows="3" placeholder="Cuéntenos qué ofrece y qué convenio le interesa"></textarea></label>
-        <label>Enviar a<select name="wa"><option value="573234972854">WhatsApp 323 497 2854</option><option value="573145689177">WhatsApp 314 568 9177</option></select></label>
+        <p class="nota-convenio">Convenios, aliados y proveedores: WhatsApp 314 568 9177</p>
         <button class="btn btn-prim" type="submit">Enviar por WhatsApp <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></button>
       </form>
     </div>
@@ -931,7 +932,7 @@ body.wp-abierto{overflow:hidden}
 (function(){ var f=document.getElementById('convenio'); if(!f) return;
   f.addEventListener('submit',function(e){ e.preventDefault(); var d=new FormData(f), v=function(k){ return (d.get(k)||'').trim(); };
     var t='Hola WorldPeak, quiero hacer un convenio:\n• Establecimiento: '+(v('negocio')||'—')+' ('+v('tipo')+')'+(v('ciudad')?'\n• Ciudad: '+v('ciudad'):'')+(v('contacto')?'\n• Contacto: '+v('contacto'):'')+(v('tel')?'\n• Teléfono: '+v('tel'):'')+(v('msj')?'\n• Mensaje: '+v('msj'):'');
-    window.open('https://wa.me/'+(f.wa.value||'573234972854')+'?text='+encodeURIComponent(t),'_blank'); });
+    window.open('https://wa.me/573145689177?text='+encodeURIComponent(t),'_blank'); });
 })();
 </script>
 </main>

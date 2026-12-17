@@ -115,3 +115,9 @@ def test_chats_destaca_el_whatsapp(cli):
         t = mc.token("worldpeak")
     html = cli.get(f"/muestra/worldpeak/chats?t={t}").data.decode()
     assert 'href="https://wa.me/573145689177"' in html and "WhatsApp 314 568 9177" in html
+
+
+def test_convenios_solo_con_el_314():
+    html = app.test_client().get("/muestra/worldpeak").data.decode()
+    conv = html[html.index('id="convenios"'):html.index("</script>", html.index('id="convenios"'))]
+    assert "573145689177" in conv and "573234972854" not in conv and "<select name=\"wa\"" not in conv
