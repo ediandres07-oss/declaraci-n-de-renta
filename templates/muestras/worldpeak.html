@@ -389,6 +389,68 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
 .wa-caja .ceja{justify-content:center;margin-bottom:4px}
 .wa-caja h3{font-size:22px;margin:0 0 6px}
 .wa-x{position:absolute;top:8px;right:12px;background:transparent;border:0;font-size:26px;cursor:pointer;color:#646A74}
+
+/* Planes con fechas, precios e itinerario (17-dic-2026, pedido de Emily) */
+.wp-tabs{display:inline-flex;gap:6px;padding:6px;border-radius:999px;background:#fff;border:1px solid var(--borde);margin-bottom:28px}
+.wp-tabs button{font:inherit;font-weight:700;font-size:15.5px;border:0;background:none;color:var(--suave);padding:11px 22px;border-radius:999px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.wp-tabs button span{font-size:12.5px;background:var(--tinte);color:var(--prim);border-radius:999px;padding:2px 9px}
+.wp-tabs button.on{background:var(--prim);color:#fff}.wp-tabs button.on span{background:rgba(255,255,255,.2);color:#fff}
+.wp-planes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:960px){.wp-planes{grid-template-columns:1fr 1fr}}@media(max-width:620px){.wp-planes{grid-template-columns:1fr}}
+.wp-plan{background:#fff;border:1px solid var(--borde);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.wp-plan[hidden]{display:none}
+.wp-plan:hover{transform:translateY(-5px);box-shadow:0 0 0 2px var(--claro),0 30px 50px -30px rgba(10,20,40,.45)}
+.wp-foto{position:relative;display:block;width:100%;aspect-ratio:16/10;border:0;padding:0;cursor:pointer;overflow:hidden;background:var(--noche2)}
+.wp-foto img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.wp-plan:hover .wp-foto img{transform:scale(1.06)}
+.wp-tag{position:absolute;left:14px;top:14px;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:#fff;padding:5px 12px;border-radius:999px;background:rgba(11,12,14,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.wp-cuerpo{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.wp-cuerpo h3{font-size:24px}
+.wp-res{color:var(--prim);font-weight:700;font-size:14.5px}
+.wp-fechas{font-size:14.5px;color:var(--tinta)}
+.wp-inc{font-size:14.5px;color:var(--suave)}
+.wp-pie{margin-top:auto;padding-top:12px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.wp-pie .btn{padding:12px 20px;font-size:15px}
+.wp-precio{display:flex;flex-direction:column;line-height:1.2}
+.wp-precio small{font-size:12.5px;color:var(--suave)}
+.wp-precio b{font-family:"Bricolage Grotesque",sans-serif;font-size:24px;color:var(--tinta)}
+.wp-medida{background:var(--noche);color:#fff;border:0}.wp-medida .wp-inc{color:#C9CBD1}.wp-medida h3{font-size:28px;margin-top:8px}
+.wp-aviso{margin-top:18px;font-size:13px;color:var(--suave)}
+.wp-fondo{position:fixed;inset:0;z-index:90;background:rgba(8,9,11,.6);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(0px,3vw,40px);overflow-y:auto}
+.wp-fondo[hidden]{display:none}
+.wp-modal{position:relative;background:var(--papel);width:min(860px,100%);border-radius:var(--r-l);padding:clamp(20px,4vw,40px);box-shadow:0 40px 80px -30px rgba(0,0,0,.6);outline:none}
+@media(max-width:620px){.wp-modal{border-radius:0;min-height:100%}}
+.wp-x{position:sticky;top:0;float:right;width:42px;height:42px;border-radius:50%;border:0;background:var(--tinta);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.wp-cab{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;margin-bottom:12px}
+.wp-cab img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-m)}
+.wp-cab h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:6px}.wp-cab .ceja{margin-bottom:8px}.wp-cab p{color:var(--suave)}
+@media(max-width:620px){.wp-cab{grid-template-columns:1fr}}
+.wp-incl{font-size:15.5px;margin:6px 0 4px}
+.wp-modal h4{font-family:"Bricolage Grotesque",sans-serif;font-size:21px;margin:26px 0 10px;color:var(--prim)}
+.wp-salida{background:#fff;border:1px solid var(--borde);border-radius:var(--r-m);padding:16px;margin-bottom:12px}
+.wp-st{font-weight:800;margin-bottom:4px}.wp-sf{font-size:14.5px;color:var(--suave);margin-bottom:8px}
+.wp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.wp-chips span{font-size:13.5px;background:var(--tinte);color:var(--prim);border-radius:999px;padding:4px 11px;font-weight:600}
+.wp-tabla{overflow-x:auto}
+.wp-tabla table{width:100%;border-collapse:collapse;font-size:14.5px}
+.wp-tabla th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave);padding:8px 10px;border-bottom:1px solid var(--borde)}
+.wp-tabla td{padding:10px;border-bottom:1px solid var(--borde);white-space:nowrap}.wp-tabla td:first-child{white-space:normal}
+.wp-tabla tr:last-child td{border-bottom:0}
+@media(max-width:620px){.wp-tabla thead{display:none}.wp-tabla tr{display:block;padding:8px 0;border-bottom:1px solid var(--borde)}.wp-tabla td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 0}.wp-tabla td[data-th]::before{content:attr(data-th);color:var(--suave)}}
+.wp-nota{font-size:13.5px;color:var(--suave);margin-top:8px}
+.wp-itin{list-style:none;padding:0;margin:0;display:grid;gap:10px;counter-reset:d}
+.wp-itin li{background:#fff;border:1px solid var(--borde);border-left:4px solid var(--claro);border-radius:12px;padding:12px 16px}.wp-itin p{font-size:15px;color:var(--suave);margin-top:2px}
+.wp-exps{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.wp-exps{grid-template-columns:1fr}}
+.wp-exps div{background:#fff;border:1px solid var(--borde);border-radius:12px;padding:12px 14px}.wp-exps p{font-size:14px;color:var(--suave);margin-top:4px}
+.wp-dos{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:620px){.wp-dos{grid-template-columns:1fr}}
+.wp-modal ul{margin:0;padding-left:20px;font-size:15px}.wp-modal li{margin:4px 0}
+.wp-si li::marker{content:"✓  ";color:#1D8A5B}.wp-no li::marker{content:"✕  ";color:#B4452F}
+.wp-mas{background:#fff;border:1px solid var(--borde);border-radius:12px;margin-top:10px;padding:0 16px}
+.wp-mas summary{cursor:pointer;font-weight:700;padding:14px 0;list-style:none}.wp-mas summary::after{content:"+";float:right;color:var(--prim);font-size:20px;line-height:1}
+.wp-mas[open] summary::after{content:"−"}.wp-mas ul{padding-bottom:14px;color:var(--suave)}
+.wp-acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.wp-wa{background:#1FA855;color:#fff}
+body.wp-abierto{overflow:hidden}
+.ia-aviso{font-size:11.5px;color:#8A8D94;padding:0 14px 10px;margin:0;line-height:1.35}
 </style>
 </head>
 <body>
@@ -520,49 +582,107 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
 
 
 
+{% set wp = wp_planes() %}
 <section id="destinos" class="seccion" style="padding-top:0">
   <div class="env">
     <div class="cabeza">
-      <div class="rv"><p class="ceja">Destinos</p><h2>Nacionales e internacionales</h2></div>
+      <div class="rv"><p class="ceja">Planes</p><h2>Nacionales e internacionales</h2></div>
       <div class="der rv" style="--d:.1s">
-        <p class="lead">Algunos de los planes que tenemos ahora. Toque el destino y le respondemos por WhatsApp con fechas y precio.</p>
-        <a class="enlace" href="https://wa.me/573234972854?text=Hola%20WorldPeak%2C%20quiero%20cotizar%20un%20viaje" target="_blank" rel="noopener">Cotizar por WhatsApp <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+        <p class="lead">Todas nuestras salidas con fechas, precios e itinerario. Toque «Ver plan» y, si le gusta, cotícelo en un clic.</p>
       </div>
     </div>
-    <div class="rejilla">
-      <a class="tarjeta rv" style="--d:0.00s" href="https://wa.me/573234972854?text=Hola%20WorldPeak%2C%20quiero%20informaci%C3%B3n%20del%20plan%20a%20Dub%C3%A1i" target="_blank" rel="noopener">
-        <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Dubái" loading="lazy">
-        <div class="arriba"><span class="num">01</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Dubái</h3><p>Despida el año con 5 noches de lujo y paisajes increíbles.</p></div>
-      </a>
-      <a class="tarjeta rv" style="--d:0.08s" href="https://wa.me/573234972854?text=Hola%20WorldPeak%2C%20quiero%20informaci%C3%B3n%20del%20plan%20a%20Costa%20Rica" target="_blank" rel="noopener">
-        <img src="https://images.unsplash.com/photo-1517760444937-f6397edcbbcd?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Costa Rica" loading="lazy">
-        <div class="arriba"><span class="num">02</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Costa Rica</h3><p>7 noches de aventura, playas y naturaleza, con tiquetes aéreos.</p></div>
-      </a>
-      <a class="tarjeta rv" style="--d:0.16s" href="https://wa.me/573234972854?text=Hola%20WorldPeak%2C%20quiero%20informaci%C3%B3n%20del%20plan%20a%20Medell%C3%ADn%20y%20Guatap%C3%A9" target="_blank" rel="noopener">
-        <img src="https://images.unsplash.com/photo-1570197820006-3e46f5ee01bb?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Medellín y Guatapé" loading="lazy">
-        <div class="arriba"><span class="num">03</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Medellín y Guatapé</h3><p>Desde $969.000 por persona, con alojamiento y desayunos.</p></div>
-      </a>
-      <a class="tarjeta rv" style="--d:0.24s" href="https://wa.me/573234972854?text=Hola%20WorldPeak%2C%20quiero%20informaci%C3%B3n%20del%20plan%20a%20Necocl%C3%AD" target="_blank" rel="noopener">
-        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Necoclí" loading="lazy">
-        <div class="arriba"><span class="num">04</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Necoclí</h3><p>Desde $479.000: playas, turismo y descanso.</p></div>
-      </a>
-      <a class="tarjeta rv" style="--d:0.32s" href="https://wa.me/573234972854?text=Hola%20WorldPeak%2C%20quiero%20informaci%C3%B3n%20del%20plan%20a%20Puerto%20Plata%2C%20Rep%C3%BAblica%20Dominicana" target="_blank" rel="noopener">
-        <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Puerto Plata, República Dominicana" loading="lazy">
-        <div class="arriba"><span class="num">05</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Puerto Plata, República Dominicana</h3><p>Puente festivo: 4 noches con vuelos, traslados y alimentación.</p></div>
-      </a>
-      <a class="tarjeta rv" style="--d:0.40s" href="https://wa.me/573234972854?text=Hola%20WorldPeak%2C%20quiero%20armar%20un%20viaje%20a%20la%20medida" target="_blank" rel="noopener">
-        <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&amp;fit=crop&amp;w=800&amp;q=70" alt="Su viaje a la medida" loading="lazy">
-        <div class="arriba"><span class="num">06</span><span class="flecha"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></div>
-        <div><h3>Su viaje a la medida</h3><p>¿Tiene otro destino en mente? Cuéntenos fechas y viajeros y se lo armamos.</p></div>
-      </a>
+    <div class="wp-tabs rv" role="tablist" aria-label="Tipo de plan">
+      <button type="button" role="tab" class="on" aria-selected="true" data-wtab="nac">Nacionales <span>{{ wp|selectattr('tipo','equalto','nac')|list|length }}</span></button>
+      <button type="button" role="tab" aria-selected="false" data-wtab="int">Internacionales <span>{{ wp|selectattr('tipo','equalto','int')|list|length }}</span></button>
     </div>
+    <div class="wp-planes">
+      {% for p in wp %}
+      <article class="wp-plan" data-tipo="{{ p.tipo }}"{% if p.tipo != 'nac' %} hidden{% endif %}>
+        <button type="button" class="wp-foto" data-plan="{{ p.id }}" aria-label="Ver plan {{ p.nombre }}"><img src="{{ p.fotos[0] }}" alt="{{ p.nombre }}" loading="lazy"><span class="wp-tag">{{ 'Antioquia' if p.regional else ('Colombia' if p.tipo == 'nac' else 'Internacional') }}</span></button>
+        <div class="wp-cuerpo">
+          <h3>{{ p.nombre }}</h3>
+          <p class="wp-res">{{ p.resumen }}</p>
+          {% if p.sin_fechas %}<p class="wp-fechas"><b>Nuevas fechas:</b> consúltenos</p>
+          {% elif p.proximas %}<p class="wp-fechas"><b>Próximas salidas:</b> {{ p.proximas|join(' · ') }}{% if p.mas_fechas %} y {{ p.mas_fechas }} más{% endif %}</p>{% endif %}
+          <p class="wp-inc">{{ p.incluye_corto }}</p>
+          <div class="wp-pie">
+            <div class="wp-precio">{% if p.desde %}<small>desde</small><b>{{ p.desde }}</b><small>{{ p.desde_sub }}</small>{% else %}<b>Precio al cotizar</b>{% endif %}</div>
+            <button type="button" class="btn btn-prim wp-ver" data-plan="{{ p.id }}">Ver plan</button>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+      <article class="wp-plan wp-medida" data-tipo="todos">
+        <div class="wp-cuerpo">
+          <h3>Su viaje a la medida</h3>
+          <p class="wp-inc">¿Tiene otro destino en mente? Tenemos más de 200 planes internacionales y más de 50 destinos en Colombia. Cuéntenos fechas y viajeros y se lo armamos.</p>
+          <div class="wp-pie"><a class="btn btn-prim" href="#formulario" data-cotiza="Otro destino">Cotizar mi viaje</a></div>
+        </div>
+      </article>
+    </div>
+    <p class="wp-aviso">Precios por persona publicados por WorldPeak, sujetos a disponibilidad y a cambios sin previo aviso. Confírmelos al cotizar. Fotos de referencia.</p>
   </div>
 </section>
+
+<div class="wp-fondo" id="wpFondo" hidden>
+  <div class="wp-modal" role="dialog" aria-modal="true" aria-labelledby="wpTitulo" tabindex="-1">
+    <button type="button" class="wp-x" aria-label="Cerrar">×</button>
+    <div id="wpCont"></div>
+  </div>
+</div>
+{% for p in wp %}
+<template id="wp-det-{{ p.id }}">
+  <div class="wp-cab"><img src="{{ p.fotos[0] }}" alt="" loading="lazy"><div><p class="ceja">{{ 'Plan nacional' if p.tipo == 'nac' else 'Plan internacional' }}</p><h3 id="wpTitulo">{{ p.nombre }}</h3><p>{{ p.resumen }}</p></div></div>
+  <p class="wp-incl">{{ p.incluye_corto }}</p>
+
+  <h4>Fechas y precios</h4>
+  {% if p.sin_fechas %}
+  <p class="wp-nota">Las salidas publicadas ya pasaron. Escríbanos y le contamos las próximas fechas y su precio.</p>
+  {% endif %}
+  {% for s in p.salidas %}
+  <div class="wp-salida">
+    {% if s.titulo %}<p class="wp-st">{{ s.titulo }}</p>{% endif %}
+    {% if s.fecha %}<p class="wp-sf">{{ s.fecha }}</p>{% endif %}
+    {% if s.fechas %}<p class="wp-sf">Fechas de viaje:</p><div class="wp-chips">{% for f in s.fechas %}<span>{{ f }}</span>{% endfor %}</div>{% endif %}
+    <div class="wp-tabla"><table>
+      <thead><tr>{% for c in s.columnas %}<th>{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for f in s.filas %}<tr>{% for v in f %}{% if loop.first %}<td><b>{{ v }}</b></td>{% else %}<td data-th="{{ s.columnas[loop.index0] }}">{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+    </table></div>
+    {% if s.nota %}<p class="wp-nota">{{ s.nota }}</p>{% endif %}
+  </div>
+  {% endfor %}
+
+  <h4>Itinerario</h4>
+  {% if p.itinerario %}
+  <ol class="wp-itin">{% for d in p.itinerario %}<li><b>{{ d[0] }}</b><p>{{ d[1] }}</p></li>{% endfor %}</ol>
+  {% if p.itinerario_nota %}<p class="wp-nota">{{ p.itinerario_nota }}</p>{% endif %}
+  {% else %}
+  <p class="wp-nota">El itinerario día a día se lo enviamos con la cotización.</p>
+  {% endif %}
+
+  {% if p.experiencias %}
+  <h4>Escoja su experiencia</h4>
+  <div class="wp-exps">{% for e in p.experiencias %}<div><b>{{ loop.index }}. {{ e[0] }}</b><p>{{ e[1] }}</p></div>{% endfor %}</div>
+  {% endif %}
+
+  {% if p.incluye or p.no_incluye %}
+  <div class="wp-dos">
+    {% if p.incluye %}<div><h4>Incluye</h4><ul class="wp-si">{% for x in p.incluye %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+    {% if p.no_incluye %}<div><h4>No incluye</h4><ul class="wp-no">{% for x in p.no_incluye %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% for campo, titulo in [('alojamiento','Alojamiento'), ('ninos','Tarifas de niños'), ('observaciones','Observaciones'), ('recomendaciones','Recomendaciones')] %}
+  {% if p[campo] %}<details class="wp-mas"><summary>{{ titulo }}</summary><ul>{% for x in p[campo] %}<li>{{ x }}</li>{% endfor %}</ul></details>{% endif %}
+  {% endfor %}
+
+  <div class="wp-acc">
+    <a class="btn btn-prim" href="#formulario" data-cotiza="{{ p.nombre }}">Cotizar este plan</a>
+    <a class="btn wp-wa" href="https://wa.me/573234972854?text={{ ('Hola WorldPeak, quiero información del plan ' ~ p.nombre)|urlencode }}" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
+  </div>
+  <p class="wp-nota">Valores publicados por WorldPeak, sujetos a disponibilidad. Confírmelos al cotizar.</p>
+</template>
+{% endfor %}
 
 <section id="por-que" class="seccion oscuro">
   <div class="env">
@@ -757,7 +877,7 @@ form.formulario select{width:100%;font:inherit;font-size:16px;color:#fff;backgro
         <p>Escoja destino, fechas y viajeros. Le llega armado a nuestro WhatsApp.</p>
         <div class="fila">
           <label>Nombre<input type="text" name="nombre" placeholder="Su nombre" autocomplete="name"></label>
-          <label>Destino<select name="destino"><option>Río de Janeiro (Semana Santa)</option><option>Punta Cana</option><option>Isla Fuerte</option><option>Arboletes</option><option>Puerto Plata</option><option>Dubái</option><option>Costa Rica</option><option>Medellín y Guatapé</option><option>Necoclí</option><option>Betania y Jardín</option><option>Llanos Orientales</option><option>La Guajira, Valledupar y Santa Marta</option><option>Otro destino</option></select></label>
+          <label>Destino<select name="destino">{% for p in wp %}<option>{{ p.nombre }}</option>{% endfor %}<option>Otro destino</option></select></label>
         </div>
         <div class="fila">
           <label>Salida<input type="date" name="salida"></label>
@@ -1006,23 +1126,48 @@ v.addEventListener('click',function(){ v.classList.remove('on'); }); addEventLis
   <div class="ia-msgs" id="iaMsgs"></div>
   <div class="ia-sug" id="iaSug"><button>¿Qué planes tienen para diciembre?</button><button>¿Cuánto vale Punta Cana?</button><button>¿Cómo separo mi cupo?</button></div>
   <form class="ia-form" id="iaForm"><input id="iaTxt" placeholder="Escriba su pregunta…" autocomplete="off" maxlength="600"><button type="submit">Enviar</button></form>
+  <p class="ia-aviso">Guardamos esta conversación para atenderle mejor. No escriba datos de tarjetas ni contraseñas.</p>
 </div>
 <script>
 (function(){
   var b=document.getElementById('iaBoton'), p=document.getElementById('iaPanel'), ms=document.getElementById('iaMsgs'),
       fo=document.getElementById('iaForm'), tx=document.getElementById('iaTxt'), sug=document.getElementById('iaSug'), hist=[], ocupado=false;
+  var ses=''; try{ ses=sessionStorage.getItem('wpSes')||''; if(!ses){ ses=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9-]/g,'').slice(0,36); sessionStorage.setItem('wpSes',ses);} }catch(e){ ses=Date.now().toString(36)+Math.random().toString(36).slice(2); }
   function burbuja(t,quien){ var d=document.createElement('div'); d.className='ia-m '+quien; d.textContent=t; ms.appendChild(d); ms.scrollTop=ms.scrollHeight; return d; }
   function abrir(){ p.classList.add('on'); b.setAttribute('aria-expanded','true'); if(!ms.children.length) burbuja('¡Hola! Soy el asesor de WorldPeak. ¿A dónde le gustaría viajar? Le cuento de nuestros planes, precios y fechas.','bot'); setTimeout(function(){tx.focus()},200); }
   b.addEventListener('click',function(){ p.classList.contains('on')?(p.classList.remove('on'),b.setAttribute('aria-expanded','false')):abrir(); });
   document.getElementById('iaCerrar').addEventListener('click',function(){ p.classList.remove('on'); b.setAttribute('aria-expanded','false'); });
   function enviar(t){ t=(t||'').trim(); if(!t||ocupado) return; sug.style.display='none'; burbuja(t,'yo'); hist.push({rol:'user',texto:t}); tx.value='';
     ocupado=true; var e=burbuja('Escribiendo…','bot esc');
-    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:hist,contexto:'muestra:worldpeak'})})
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:hist,contexto:'muestra:worldpeak',sesion:ses})})
       .then(function(r){return r.json()}).then(function(j){ e.remove(); var r=j.respuesta||j.error||'No pude responder. Escríbanos al WhatsApp 323 497 2854.'; burbuja(r,'bot'); if(j.respuesta) hist.push({rol:'assistant',texto:r}); })
       .catch(function(){ e.remove(); burbuja('No pude conectarme. Escríbanos al WhatsApp 323 497 2854.','bot'); })
       .finally(function(){ ocupado=false; }); }
   fo.addEventListener('submit',function(ev){ ev.preventDefault(); enviar(tx.value); });
   sug.querySelectorAll('button').forEach(function(x){ x.addEventListener('click',function(){ enviar(x.textContent); }); });
+})();
+</script>
+<script>
+(function(){
+  var fondo=document.getElementById('wpFondo'), cont=document.getElementById('wpCont'), modal=fondo.querySelector('.wp-modal'), ultimo=null;
+  document.querySelectorAll('[data-wtab]').forEach(function(b){ b.addEventListener('click',function(){
+    document.querySelectorAll('[data-wtab]').forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-selected',x===b); });
+    document.querySelectorAll('.wp-plan').forEach(function(a){ var t=a.getAttribute('data-tipo'); a.hidden=!(t==='todos'||t===b.getAttribute('data-wtab')); });
+  }); });
+  function abrir(id,origen){ var t=document.getElementById('wp-det-'+id); if(!t) return; ultimo=origen; cont.innerHTML=''; cont.appendChild(t.content.cloneNode(true));
+    fondo.hidden=false; document.body.classList.add('wp-abierto'); fondo.scrollTop=0; modal.focus(); }
+  function cerrar(){ fondo.hidden=true; document.body.classList.remove('wp-abierto'); if(ultimo) ultimo.focus(); }
+  document.querySelectorAll('[data-plan]').forEach(function(b){ b.addEventListener('click',function(){ abrir(b.getAttribute('data-plan'),b); }); });
+  fondo.addEventListener('click',function(e){ if(e.target===fondo||e.target.classList.contains('wp-x')) cerrar(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!fondo.hidden) cerrar(); });
+  document.addEventListener('click',function(e){ var a=e.target.closest('[data-cotiza]'); if(!a) return; e.preventDefault();
+    var f=document.getElementById('formulario'), sel=f.querySelector('[name=destino]'), plan=a.getAttribute('data-cotiza');
+    [].some.call(sel.options,function(o){ if(o.text===plan){ sel.value=o.value; return true; } }) || (sel.value='Otro destino');
+    if(sel.value==='Otro destino' && plan!=='Otro destino'){ var m=f.querySelector('[name=mensaje]'); if(m && m.value.indexOf(plan)<0) m.value=('Plan: '+plan+'. '+m.value).trim(); }
+    sel.dispatchEvent(new Event('change',{bubbles:true}));
+    if(!fondo.hidden) cerrar();
+    f.scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){ var n=f.querySelector('[name=nombre]'); n&&n.focus({preventScroll:true}); },600);
+  });
 })();
 </script>
 </body>

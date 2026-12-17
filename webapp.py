@@ -40,6 +40,7 @@ from src.calendario import fecha_limite
 from src.vencimientos import venc_bp, calendario_publico
 from src import prospectos as prosp_mod   # noqa: E402 — registra las tablas antes de init_auth
 from src import muestra_mesa as muestra_mesa_mod  # noqa: E402 — tabla muestra_comandas antes de init_auth
+from src import muestra_chats as muestra_chats_mod  # noqa: E402 — tabla muestra_chats antes de init_auth
 from src import medidor as medidor_mod  # noqa: E402 — tabla eventos_web (medidor sin cookies) antes de init_auth
 from src.documentos import generar_checklist_pdf
 from src.guia_dian import generar_guia_dian_pdf
@@ -78,6 +79,9 @@ app.register_blueprint(apps_bp)
 
 # Modo mesero + pantalla de cocina de las muestras de restaurantes (10-nov-2026)
 app.register_blueprint(muestra_mesa_mod.bp)
+app.register_blueprint(muestra_chats_mod.bp)
+from src.worldpeak_planes import planes as _wp_planes  # noqa: E402
+app.jinja_env.globals["wp_planes"] = _wp_planes   # planes vigentes de /muestra/worldpeak
 
 
 # Pre-carga zoneinfo al arranque: si dos hilos lo importan a la vez por primera
@@ -722,17 +726,27 @@ def api_chat():
 
     # Agentes 24/7 de las páginas de muestra: solo con lo que publica el prospecto.
     if contexto.startswith("muestra:"):
-        from src.agentes_muestra import AGENTES
-        prompt = AGENTES.get(contexto.split(":", 1)[1])
+        from src.agentes_muestra import prompt_de, limpiar_formato
+        slug_m = contexto.split(":", 1)[1]
+        prompt = prompt_de(slug_m)
         if not prompt:
             return jsonify({"error": "Agente no disponible."}), 404
         try:
-            respuesta = responder_ia(mensajes[-12:], IA_CFG, contexto="muestra", system_extra=prompt, max_tokens=400)
+            respuesta = limpiar_formato(responder_ia(mensajes[-12:], IA_CFG, contexto="muestra",
+                                                     system_extra=prompt, max_tokens=400))
         except ValueError as e:
             return jsonify({"error": str(e)}), 400
         except Exception as e:
             app.logger.warning("Fallo del agente de muestra: %s", e)
             return jsonify({"error": "No pude responder ahora mismo. Escríbenos al WhatsApp 323 497 2854."}), 502
+        # El dueño de la página lee las conversaciones en /muestra/<slug>/chats (seguimiento).
+        try:
+            ultimo = mensajes[-1] if isinstance(mensajes[-1], dict) else {}
+            muestra_chats_mod.guardar(slug_m, cuerpo.get("sesion"), str(ultimo.get("texto") or ""),
+                                      respuesta, request.headers.get("Referer", ""))
+        except Exception as e:
+            db.session.rollback()
+            app.logger.warning("No se guardó el chat de la muestra: %s", e)
         return jsonify({"respuesta": respuesta})
 
     # Modo CONTADOR: atiende sobre el pase de cortesía y el Lector, con los
@@ -1917,6 +1931,13 @@ def admin_lector():
     }</script></body></html>"""
     return render_template_string(html, filas=filas, css=_ADMIN_CSS,
                                   nav=_admin_nav("lector"), aic=_aic)
+
+
+@app.get("/admin/muestra-chats/<slug>")
+@autorizado_requerido
+def admin_muestra_chats(slug):
+    """Abre el enlace privado de las conversaciones del asesor de una muestra (para pasárselo al dueño)."""
+    return redirect(muestra_chats_mod.url_chats(slug))
 
 
 @app.get("/admin/muestra/reset")

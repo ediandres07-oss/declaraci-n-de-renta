@@ -1,0 +1,953 @@
+[
+ {
+  "id": "ejecafetero",
+  "nombre": "Eje Cafetero",
+  "tipo": "nac",
+  "regional": false,
+  "resumen": "3 noches y 4 días · 7 experiencias para escoger",
+  "incluye_corto": "Transporte desde Medellín, hoteles campestres, desayunos y cenas, Parque del Café, termales, Filandia, Salento y Valle del Cocora",
+  "fotos": [
+   "https://images.unsplash.com/photo-1768407683196-521a0764da27?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1613498248726-8922766cebdb?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1781900589073-d3bbf312d713?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": "Fechas de salida: consulte con su asesor",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Desde"
+    ],
+    "filas": [
+     [
+      "Eje Cafetero · 3 noches y 4 días",
+      "$899.000"
+     ],
+     [
+      "Suplemento Experiencia Mística o Montaña Mágica",
+      "$249.000"
+     ]
+    ],
+    "nota": "Suplemento en habitación sencilla: 39 % sobre la tarifa de múltiple. Para acomodación sencilla y tarifas vigentes, consulte con su asesor."
+   }
+  ],
+  "incluye": [
+   "Traslados desde Medellín o destino a todos los sitios de interés, en vehículos de turismo según el número de pasajeros.",
+   "Guía acompañante durante todo el recorrido.",
+   "Tarjeta de asistencia médica.",
+   "Alojamiento: 3 noches y 4 días.",
+   "Alimentación: desayunos y cenas por noche de alojamiento (3 desayunos y 3 cenas).",
+   "Visita a Salento y al Valle del Cocora.",
+   "Ingreso al Parque Nacional del Café.",
+   "Visita al municipio de Filandia y al Mirador Encanto.",
+   "Tour panorámico por Armenia y Pereira.",
+   "Ingreso a los Termales de Santa Rosa de Cabal.",
+   "Ingreso a todos los sitios de interés según la experiencia que escoja."
+  ],
+  "experiencias": [
+   [
+    "Origen",
+    "Parque del Café, PANACA, Termales de Santa Rosa de Cabal, Filandia con el Mirador Encanto, Quimbaya, Salento y Valle del Cocora."
+   ],
+   [
+    "Café",
+    "Parque del Café, RECUCA o Arrieros, Termales de Santa Rosa de Cabal, Filandia con el Mirador Encanto, Salento y Valle del Cocora."
+   ],
+   [
+    "Ukumarí",
+    "Parque del Café, Bioparque Ukumarí, Termales de Santa Rosa de Cabal, Filandia con el Mirador Encanto, Salento y Valle del Cocora."
+   ],
+   [
+    "Agua",
+    "Parque del Café, Parque Las Bailarinas, Termales de Santa Rosa de Cabal, Filandia con el Mirador Encanto, Salento y Valle del Cocora."
+   ],
+   [
+    "Mística",
+    "Parque del Café, Buga con visita al Señor de los Milagros, Termales de Santa Rosa de Cabal, Filandia con el Mirador Encanto, Salento y Valle del Cocora. Costo adicional por persona: $249.000."
+   ],
+   [
+    "Montaña Mágica",
+    "Parque del Café, Casa al Revés, Mirador Casa en el Aire, Termales de Santa Rosa de Cabal, Filandia con el Mirador Encanto, Salento y Valle del Cocora. Costo adicional: $249.000."
+   ],
+   [
+    "Cultura",
+    "Parque del Café, city tour por Armenia con sus principales sitios de interés, Termales de Santa Rosa de Cabal, Filandia con el Mirador Encanto, Salento y Valle del Cocora. Sin costo adicional: reemplaza la visita a PANACA."
+   ]
+  ],
+  "no_incluye": [
+   "Ingreso a los miradores del Valle del Cocora.",
+   "Guía acompañante en las experiencias opcionales.",
+   "Gastos no especificados en el programa.",
+   "Valor extra de las experiencias Mística, Montaña Mágica y Cultura (consulte con su asesor).",
+   "Acomodación sencilla: tarifas vigentes y disponibilidad con su asesor."
+  ],
+  "itinerario": [
+   [
+    "Día 1",
+    "Salida hacia las 4:00 a. m. rumbo a los Termales de Santa Rosa de Cabal y Filandia: paisajes maravillosos y las aguas termales más famosas de Colombia. En la tarde, salida al hotel."
+   ],
+   [
+    "Día 2",
+    "Desayuno en el hotel y salida al Parque del Café, el mejor parque temático de Colombia, para disfrutarlo al máximo. Regreso al hotel hacia las 6:30 p. m."
+   ],
+   [
+    "Día 3",
+    "Desayuno en el hotel y salida al parque de la cultura agropecuaria PANACA o al parque de la experiencia escogida. Regreso al hotel hacia las 6:30 p. m."
+   ],
+   [
+    "Día 4",
+    "Desayuno y salida a Salento y al Valle del Cocora, con su frescura, su fauna y sus paisajes mágicos. Llegada a Medellín hacia las 10:00 p. m."
+   ]
+  ],
+  "itinerario_nota": "Itinerario previsto, sujeto a cambios o ajustes de horario según el estado de las vías.",
+  "alojamiento": [
+   "Hoteles campestres: Armenia Campestre, Finca Hotel Palmas de Gran Canaria, Finca Hotel San Isidro, Finca Hotel Café Royal o similares, según disponibilidad al reservar.",
+   "Hoteles: Magia Cafetera, San Fernando, El Caney y/o Camino al Parque, o similares, según disponibilidad al reservar.",
+   "Hoteles tipo turista. Consulte con su asesor."
+  ],
+  "observaciones": [
+   "Tarifas sujetas a cambio sin previo aviso y a disponibilidad.",
+   "Suplemento en habitación sencilla: 39 % sobre la tarifa de múltiple.",
+   "En las experiencias opcionales, la tarifa para 2 personas aumenta 35 %.",
+   "La visita a PANACA solo aplica en la experiencia Origen.",
+   "El ingreso al Valle del Cocora y a Salento está sujeto al aforo que fijen las autoridades.",
+   "Del 20 de diciembre de 2026 al 17 de enero de 2027 y del 21 al 28 de marzo de 2027, el ingreso al Valle del Cocora y Salento es opcional: $70.000 por persona, sujeto al aforo permitido.",
+   "La asignación de puestos en las salidas es por orden de inscripción, con prioridad para personas con discapacidad y certificado médico.",
+   "No se permite música del conductor ni del coordinador dentro del vehículo; se recomiendan audífonos personales. Están prohibidos los parlantes en el vehículo y en las habitaciones.",
+   "No se permite consumir cigarrillo, cigarrillo electrónico, licor ni sustancias psicoactivas en el vehículo ni en las habitaciones. La mala conducta puede ocasionar el retiro del programa.",
+   "Itinerario sujeto a cambios y disponibilidad."
+  ],
+  "ninos": [
+   "De 0 a 23 meses: pagan el seguro de viaje ($69.000 cada uno) y van cargados. Los padres asumen su alimentación.",
+   "De 0 a 23 meses con estatura de 90 cm o más: seguro y parques por $299.000.",
+   "De 24 a 47 meses: $589.000 (silla en el bus, seguro e ingresos). Los padres asumen su alimentación y comparten alojamiento con ellos.",
+   "De 4 a 8 años: 90 % del valor del plan del adulto.",
+   "Desde 9 años: valor total del plan.",
+   "Si viaja un adulto con un niño, el niño paga como adulto en acomodación doble.",
+   "Los adultos que viajen con menores deben llevar el registro civil del menor y el documento que acredite el parentesco, o el permiso de los padres autenticado en notaría con copia de los documentos de quienes firman."
+  ],
+  "recomendaciones": [
+   "Lleve siempre su documento de identidad original.",
+   "Sea puntual: los guías pueden salir si no llega a tiempo al punto de encuentro.",
+   "El Eje Cafetero es más frío que Medellín. De día, ropa cómoda para los parques: se camina mucho en los recorridos.",
+   "Para el Parque del Café lleve ropa de cambio: en las atracciones acuáticas se mojan la ropa y los zapatos.",
+   "Para la noche, un saco; para el bus, una cobija.",
+   "Implementos de aseo personal, bloqueador solar y, si puede, gorra o sombrero."
+  ]
+ },
+ {
+  "id": "islafuerte",
+  "nombre": "Isla Fuerte",
+  "tipo": "nac",
+  "regional": false,
+  "resumen": "Diciembre y Fin de Año · todo incluido · 4 alojamientos",
+  "incluye_corto": "Lancha privada, alojamiento, alimentación, tours y snorkel, guía nativo",
+  "fotos": [
+   "https://images.unsplash.com/photo-1576363399252-36302b835c28?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1683645853740-bdacef81fce5?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1592782985575-a96c6e647155?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "Noviembre",
+    "fecha": null,
+    "fechas": [
+     "6 al 9 de noviembre",
+     "13 al 16 de noviembre",
+     "20 al 23 de noviembre",
+     "27 al 30 de noviembre"
+    ],
+    "columnas": [
+     "Opción",
+     "Doble",
+     "Múltiple"
+    ],
+    "filas": [
+     [
+      "Puerto Limón o similar (Don Jeison)",
+      "$660.000",
+      "$620.000"
+     ],
+     [
+      "Roca F. · Punta Triptón · Cabañas Isla Bonita",
+      "$760.000",
+      "$720.000"
+     ],
+     [
+      "La Playita",
+      "$980.000",
+      "$950.000"
+     ],
+     [
+      "Coral de Fuego",
+      "$1.440.000",
+      "$1.300.000"
+     ]
+    ],
+    "nota": "Incluye transporte de ida y regreso. En festivo el valor sube $80.000 por persona."
+   },
+   {
+    "titulo": "Diciembre · 2 noches",
+    "fecha": null,
+    "fechas": [
+     "4 al 7 de diciembre",
+     "11 al 14 de diciembre",
+     "18 al 21 de diciembre"
+    ],
+    "columnas": [
+     "Opción",
+     "Doble",
+     "Múltiple"
+    ],
+    "filas": [
+     [
+      "Puerto Limón o similar",
+      "$680.000",
+      "$660.000"
+     ],
+     [
+      "Punta Triptón / Cabañas Isla Bonita",
+      "$760.000",
+      "$720.000"
+     ],
+     [
+      "La Playita",
+      "$980.000",
+      "$960.000"
+     ],
+     [
+      "Coral de Fuego",
+      "$1.440.000",
+      "$1.300.000"
+     ]
+    ],
+    "nota": null
+   },
+   {
+    "titulo": "Fin de Año · 3 noches",
+    "fecha": "29 de diciembre al 2 de enero",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Doble",
+     "Múltiple"
+    ],
+    "filas": [
+     [
+      "Puerto Limón o similar (Don Jeisson)",
+      "$960.000",
+      "$940.000"
+     ],
+     [
+      "Punta Triptón / Cabañas Isla Bonita",
+      "$1.110.000",
+      "$1.050.000"
+     ],
+     [
+      "La Playita",
+      "$1.310.000",
+      "$1.250.000"
+     ],
+     [
+      "Coral de Fuego",
+      "$1.890.000",
+      "$1.820.000"
+     ]
+    ],
+    "nota": null
+   }
+  ]
+ },
+ {
+  "id": "llanos",
+  "nombre": "Llanos Orientales",
+  "tipo": "nac",
+  "regional": false,
+  "resumen": "5 días en avión · Tiuma Park, Parque Los Ocarros, Mirador Matapalo",
+  "incluye_corto": "Tiquetes Medellín–Villavicencio, 5 noches, desayunos y cenas, guía y tours",
+  "fotos": [
+   "https://images.unsplash.com/photo-1530866495561-507c9faab2ed?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1586768019524-c6e902168263?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1587369403245-a10d1784662f?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": null,
+    "fechas": null,
+    "columnas": [
+     "Fecha",
+     "Múltiple",
+     "Doble"
+    ],
+    "filas": [
+     [
+      "29 de oct al 2 de nov",
+      "$2.015.000",
+      "$2.125.000"
+     ],
+     [
+      "5 al 9 de nov",
+      "$2.005.000",
+      "$2.115.000"
+     ],
+     [
+      "12 al 16 de nov",
+      "$2.015.000",
+      "$2.125.000"
+     ],
+     [
+      "19 al 23 de nov",
+      "$1.955.000",
+      "$2.065.000"
+     ],
+     [
+      "26 al 30 de nov",
+      "$1.955.000",
+      "$2.065.000"
+     ],
+     [
+      "2 al 6 de dic",
+      "$1.955.000",
+      "$2.065.000"
+     ],
+     [
+      "10 al 14 de dic",
+      "$1.955.000",
+      "$2.065.000"
+     ],
+     [
+      "17 al 21 de dic",
+      "$1.955.000",
+      "$2.065.000"
+     ]
+    ],
+    "nota": "Incluye: tiquetes Medellín–Villavicencio–Medellín (artículo personal), traslados, 5 noches, desayunos y cenas, guía acompañante, tours y tarjeta de asistencia médica. Opcional: rafting en el río Güéjar."
+   }
+  ]
+ },
+ {
+  "id": "guajira",
+  "nombre": "La Guajira, Valledupar y Santa Marta",
+  "tipo": "nac",
+  "regional": false,
+  "resumen": "7 días en avión · Cabo de la Vela, Manaure y el Rodadero",
+  "incluye_corto": "Tiquetes, 6 noches, desayunos y cenas, guía y tours",
+  "fotos": [
+   "https://images.unsplash.com/photo-1731687501474-d3651894a2bd?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1628476323273-f32c319f3d3b?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": null,
+    "fechas": null,
+    "columnas": [
+     "Fecha",
+     "Múltiple",
+     "Doble"
+    ],
+    "filas": [
+     [
+      "31 de oct al 7 de nov",
+      "$3.295.000",
+      "$3.365.000"
+     ],
+     [
+      "14 al 21 de nov",
+      "$3.295.000",
+      "$3.365.000"
+     ],
+     [
+      "5 al 12 de dic",
+      "$3.295.000",
+      "$3.365.000"
+     ],
+     [
+      "19 al 26 de dic",
+      "$3.295.000",
+      "$3.365.000"
+     ],
+     [
+      "22 al 29 de dic",
+      "$3.295.000",
+      "$3.365.000"
+     ],
+     [
+      "2 al 9 de ene de 2027",
+      "$3.335.000",
+      "$3.415.000"
+     ],
+     [
+      "4 al 11 de ene de 2027",
+      "$3.335.000",
+      "$3.415.000"
+     ],
+     [
+      "6 al 13 de ene de 2027",
+      "$3.335.000",
+      "$3.415.000"
+     ],
+     [
+      "16 al 23 de ene de 2027",
+      "$3.335.000",
+      "$3.415.000"
+     ]
+    ],
+    "nota": "Incluye: tiquete Medellín–Valledupar / Santa Marta–Medellín (artículo personal), traslados, 6 noches (1 Valledupar, 2 Riohacha, 1 Cabo de la Vela, 2 Santa Marta), desayunos y cenas, guía, tours y asistencia médica. Tours: Valledupar, Salinas de Manaure, Pilón de Azúcar, Cabo de la Vela, ranchería wayuu, Rodadero, Buritaca y Playa Blanca; opcional Tayrona."
+   }
+  ]
+ },
+ {
+  "id": "medellin",
+  "nombre": "Medellín",
+  "tipo": "nac",
+  "regional": true,
+  "resumen": "Conoce Medellín todos los días · y plan de Fin de Año",
+  "incluye_corto": "Hotel con desayunos, city tour con Comuna 13 y tour a Guatapé",
+  "fotos": [
+   "https://images.unsplash.com/photo-1715503234327-b57d32e5da0f?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1512250431446-d0b4b57b27ec?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1672263120758-2c2c02eaf977?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "Conoce Medellín",
+    "fecha": "Disponibilidad todos los días · la tarifa cambia en festivos, abril, agosto y diciembre",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Por persona"
+    ],
+    "filas": [
+     [
+      "2 noches con desayunos (hotel en La 70, Estadio o Laureles)",
+      "$969.000"
+     ]
+    ],
+    "nota": "Incluye: traslados aeropuerto-hotel-aeropuerto, tarjeta de asistencia médica, coordinador, City Tour y Comuna 13 (Parque del Poblado, Plaza Botero, Pueblito Paisa, almuerzo, metro y metrocable) y Tour a Guatapé (desayuno, almuerzo, barco por la represa, réplica del viejo Peñol y la piedra; no incluye el ascenso)."
+   },
+   {
+    "titulo": "Fin de Año (desde Bogotá)",
+    "fecha": "30 de diciembre al 3 de enero",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Sencilla",
+     "Doble",
+     "Triple",
+     "Niños 3–8",
+     "Infantes 0–2"
+    ],
+    "filas": [
+     [
+      "4 noches en Medellín · hotel tipo turista",
+      "$2.829.000",
+      "$2.269.000",
+      "$2.199.000",
+      "$2.139.000",
+      "$400.000"
+     ]
+    ],
+    "nota": "Incluye: transporte especial desde Bogotá, 5 desayunos, cena de fin de año, asistencia médica, coordinador, guía e impuestos. Vivencias: Doradal, Hacienda Nápoles (pasaporte safari), Guatapé y el Peñol, barco por el embalse, Metro y Metrocable, Graffitour Comuna 13 y tour de luces en chiva."
+   }
+  ]
+ },
+ {
+  "id": "arboletes",
+  "nombre": "Arboletes",
+  "tipo": "nac",
+  "regional": true,
+  "resumen": "En avión · Diciembre 2026 · 2 salidas semanales desde Medellín",
+  "incluye_corto": "Vuelo Copa, 4 noches, alimentación todo incluido, traslados",
+  "fotos": [
+   "https://images.unsplash.com/photo-1651421978782-9817d9feccaa?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1723584571014-fca5dce71413?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1700188223446-883d92810f38?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": "Salidas confirmadas desde Medellín · separe su cupo con $1.750.000",
+    "fechas": null,
+    "columnas": [
+     "Fecha",
+     "Celeste Real · Múltiple",
+     "Celeste Real · Doble",
+     "Riviera del Sol · Múltiple",
+     "Riviera del Sol · Doble"
+    ],
+    "filas": [
+     [
+      "1 al 4 de dic",
+      "$1.879.000",
+      "$1.989.000",
+      "$2.589.000",
+      "$2.789.000"
+     ],
+     [
+      "4 al 7 de dic",
+      "$1.879.000",
+      "$1.989.000",
+      "$2.589.000",
+      "$2.789.000"
+     ],
+     [
+      "8 al 11 de dic",
+      "$1.959.000",
+      "$2.069.000",
+      "$2.649.000",
+      "$3.079.000"
+     ],
+     [
+      "11 al 14 de dic",
+      "$1.879.000",
+      "$1.989.000",
+      "$2.589.000",
+      "$2.789.000"
+     ],
+     [
+      "15 al 18 de dic",
+      "$1.959.000",
+      "$2.069.000",
+      "$2.759.000",
+      "$3.079.000"
+     ],
+     [
+      "18 al 21 de dic",
+      "$1.959.000",
+      "$2.069.000",
+      "$2.759.000",
+      "$3.079.000"
+     ],
+     [
+      "22 al 25 de dic",
+      "$1.959.000",
+      "$2.069.000",
+      "$2.759.000",
+      "$3.079.000"
+     ],
+     [
+      "25 al 28 de dic",
+      "$1.959.000",
+      "$2.069.000",
+      "$2.759.000",
+      "$3.079.000"
+     ]
+    ],
+    "nota": "Incluye: tiquete Copa desde Medellín con conexión en Panamá, morral y maleta de cabina de 10 kg, traslados compartidos, 4 noches, alimentación todo incluido, asistencia médica y fee bancario. Niños de 2 a 3 años $1.150.000; infantes de 0 a 23 meses $30.000. Opcional día de sol en Riviera del Sol $275.000 (alojados en Celeste Real)."
+   }
+  ]
+ },
+ {
+  "id": "necocli",
+  "nombre": "Necoclí",
+  "tipo": "nac",
+  "regional": true,
+  "resumen": "Playas caribeñas · salidas hasta febrero 2027",
+  "incluye_corto": "Bus desde Medellín, 2 a 3 noches con piscina, alimentación completa, recorrido y guía",
+  "fotos": [
+   "https://images.unsplash.com/photo-1651421977680-1abad0df1a40?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1694292918930-ff6335bdaf5b?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1619680939776-4eadd78709a4?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": null,
+    "fechas": [
+     "30 de oct al 2 de nov",
+     "6 al 9 de nov",
+     "13 al 16 de nov",
+     "20 al 23 de nov",
+     "27 al 30 de nov",
+     "4 al 7 de dic",
+     "7 al 10 de dic",
+     "11 al 14 de dic",
+     "18 al 21 de dic",
+     "23 al 27 de dic",
+     "27 al 30 de dic",
+     "30 de dic al 3 de ene",
+     "4 al 7 de ene",
+     "7 al 11 de ene",
+     "11 al 14 de ene",
+     "15 al 18 de ene",
+     "22 al 25 de ene",
+     "29 de ene al 1 de feb"
+    ],
+    "columnas": [
+     "Opción",
+     "Desde"
+    ],
+    "filas": [
+     [
+      "Plan Necoclí",
+      "$479.000"
+     ],
+     [
+      "Opcional: tour a Capurganá",
+      "$229.000"
+     ]
+    ],
+    "nota": "Incluye: transporte ida y regreso desde Medellín en bus o buseta, 2 a 3 noches en hotel con piscina a 100 metros, desayuno, almuerzo y cena por noche, recorrido turístico, guía acompañante y tarjeta de asistencia médica."
+   }
+  ]
+ },
+ {
+  "id": "jardin",
+  "nombre": "Betania y Jardín",
+  "tipo": "nac",
+  "regional": true,
+  "resumen": "De amanecida · salidas cada fin de semana",
+  "incluye_corto": "Transporte, 1 noche en Jardín, almuerzo, cena y desayuno, charcos, mirador y café",
+  "fotos": [
+   "https://images.unsplash.com/photo-1671244513749-9d20eb65b89e?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1764815538777-8eb62197eabd?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1625398244649-abc29446b6c6?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": null,
+    "fechas": [
+     "31 de oct al 1 de nov",
+     "1 al 2 de nov",
+     "7 al 8 de nov",
+     "14 al 15 de nov",
+     "15 al 16 de nov",
+     "21 al 22 de nov",
+     "28 al 29 de nov",
+     "5 al 6 de dic",
+     "12 al 13 de dic",
+     "19 al 20 de dic",
+     "26 al 27 de dic",
+     "2 al 3 de ene",
+     "9 al 10 de ene",
+     "10 al 11 de ene",
+     "16 al 17 de ene",
+     "23 al 24 de ene",
+     "30 al 31 de ene"
+    ],
+    "columnas": [
+     "Opción",
+     "Desde"
+    ],
+    "filas": [
+     [
+      "Betania y Jardín de amanecida",
+      "$349.000"
+     ]
+    ],
+    "nota": "Incluye: transporte, almuerzo y cena del día 1, desayuno del día 2, 1 noche en hotel tipo turista en Jardín, Betania y su parque, mirador Machu Picchu antioqueño, casa museo La Guitarra con caminata por cafetales, charcos, parque de Jardín, casa de los dulces, café, truchera, guía y asistencia médica. No incluye el almuerzo del día 2."
+   }
+  ]
+ },
+ {
+  "id": "pasadias",
+  "nombre": "Día de sol Guatapé y más",
+  "tipo": "nac",
+  "regional": true,
+  "resumen": "Pasadías · salidas todos los días",
+  "incluye_corto": "Transporte, paseo en embarcación, almuerzo tipo bandeja, guía y asistencia médica",
+  "fotos": [
+   "https://images.unsplash.com/photo-1634686908374-d9ac531dc658?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1775584989108-835121fd7e21?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1683462806368-e13853325aa8?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": "Guatapé sale todos los días; los demás según calendario",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Precio"
+    ],
+    "filas": [
+     [
+      "Guatapé",
+      "Consultar"
+     ],
+     [
+      "Santa Fe de Antioquia",
+      "Consultar"
+     ],
+     [
+      "Hacienda Nápoles",
+      "Consultar"
+     ],
+     [
+      "Kanaloa",
+      "Consultar"
+     ],
+     [
+      "Hostería Acuarela",
+      "Consultar"
+     ],
+     [
+      "Ecoparque El Gaitero",
+      "Consultar"
+     ],
+     [
+      "Jardín",
+      "Consultar"
+     ],
+     [
+      "Santorini (Doradal)",
+      "Consultar"
+     ],
+     [
+      "Rafting en Río Claro",
+      "Consultar"
+     ],
+     [
+      "Tour de la leche",
+      "Consultar"
+     ],
+     [
+      "Concepción con Selvatika",
+      "Consultar"
+     ],
+     [
+      "Cisneros",
+      "Consultar"
+     ],
+     [
+      "City tour Medellín",
+      "Consultar"
+     ],
+     [
+      "Graffitour",
+      "Consultar"
+     ],
+     [
+      "Tour del café",
+      "Consultar"
+     ]
+    ],
+    "nota": null
+   }
+  ]
+ },
+ {
+  "id": "rio",
+  "nombre": "Río de Janeiro",
+  "tipo": "int",
+  "regional": false,
+  "resumen": "Semana Santa · 24 al 28 de marzo de 2027 · salida garantizada",
+  "incluye_corto": "Vuelos Avianca desde Medellín, hotel Othon Palace Copacabana frente al mar, 4 noches con desayuno, traslados, full day en Río",
+  "fotos": [
+   "https://images.unsplash.com/photo-1772603503638-74ca65f96589?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1757697110132-9ff1a030edb6?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1626568941852-70bc179e493e?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": "24 al 28 de marzo de 2027 · separe su cupo con $750.000",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Doble",
+     "Sencilla"
+    ],
+    "filas": [
+     [
+      "Hotel Othon Palace Copacabana",
+      "$5.749.000",
+      "$7.639.000"
+     ]
+    ],
+    "nota": "Incluye: tiquetes Avianca desde Medellín con escala en Bogotá (ida 4:45 a. m., regreso 4:40 p. m.), morral y maleta de bodega de 20 kg, traslados privados, 4 noches con desayuno, asistencia médica, fee bancario y full day con almuerzo (Cristo Corcovado, Pan de Azúcar, Escalera de Selarón, Sambódromo, Catedral y Maracaná). No incluye gastos no especificados, asignación de asientos ni bebidas. Mayores de 75 años pagan suplemento de asistencia médica."
+   }
+  ]
+ },
+ {
+  "id": "puntacana",
+  "nombre": "Punta Cana",
+  "tipo": "int",
+  "regional": false,
+  "resumen": "Salidas garantizadas 2027 · abril, mayo y junio",
+  "incluye_corto": "Tiquetes, traslados, alojamiento, alimentación, tours y asistencia médica",
+  "fotos": [
+   "https://images.unsplash.com/photo-1781901227396-34e5fc040091?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1569700946659-fe1941c71fe4?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": null,
+    "fechas": null,
+    "columnas": [
+     "Fecha",
+     "Doble desde"
+    ],
+    "filas": [
+     [
+      "28 de abril al 2 de mayo",
+      "$2.499.000"
+     ],
+     [
+      "14 al 18 de mayo · Excursión de Madres",
+      "$3.199.000"
+     ],
+     [
+      "19 al 23 de junio",
+      "$2.430.000"
+     ],
+     [
+      "26 al 30 de junio",
+      "$2.510.000"
+     ]
+    ],
+    "nota": "Tarifas no reembolsables, sujetas a cambios y disponibilidad."
+   }
+  ]
+ },
+ {
+  "id": "argentina",
+  "nombre": "Argentina",
+  "tipo": "int",
+  "regional": false,
+  "resumen": "Salida garantizada · 20 al 27 de junio de 2027",
+  "incluye_corto": "Excursión 2027",
+  "fotos": [
+   "https://images.unsplash.com/photo-1615657071655-3748ccc3340c?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1552751753-0fc84ae5b6c8?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1638271267226-a7cf8e3e0dbe?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": null,
+    "fechas": null,
+    "columnas": [
+     "Fecha",
+     "Doble desde"
+    ],
+    "filas": [
+     [
+      "20 al 27 de junio de 2027",
+      "$7.499.000"
+     ]
+    ],
+    "nota": "Tarifa publicada en «Salidas garantizadas y excursiones 2027». El itinerario y lo que incluye se confirman al cotizar."
+   }
+  ]
+ },
+ {
+  "id": "dubai",
+  "nombre": "Dubái",
+  "tipo": "int",
+  "regional": false,
+  "resumen": "Fin de Año · 29 de diciembre al 3 de enero de 2027 · 5 noches · porción terrestre",
+  "incluye_corto": "Traslados, 5 noches con desayuno, tours, asistencia médica, impuestos hoteleros",
+  "fotos": [
+   "https://images.unsplash.com/photo-1768463852105-2a373807af52?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1462007895615-c8c073bebcd8?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1489516408517-0c0a15662682?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": "29 de diciembre al 3 de enero de 2027 · precios por persona en dólares",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Doble",
+     "Triple"
+    ],
+    "filas": [
+     [
+      "Hotel Golden Tulip Media 4*",
+      "USD 1.365",
+      "USD 1.345"
+     ],
+     [
+      "Hotel Radisson Blu Barsha Heights 5*",
+      "USD 1.686",
+      "USD 1.661"
+     ],
+     [
+      "Hotel Voco Dubái 5*",
+      "USD 1.861",
+      "USD 1.861"
+     ]
+    ],
+    "nota": "No incluye vuelos internacionales, visado, Tourism Dirham Fee (USD 4,5 hoteles 4* y USD 5,5 hoteles 5* por noche por habitación, pago directo en el hotel), propinas ni gastos personales. Asistencia médica hasta 69 años."
+   }
+  ]
+ },
+ {
+  "id": "costarica",
+  "nombre": "Costa Rica",
+  "tipo": "int",
+  "regional": false,
+  "resumen": "7 noches · rotativo con tiquete aéreo desde Medellín (Wingo)",
+  "incluye_corto": "Tiquete Medellín–San José–Medellín, 7 noches, alimentación y tours según itinerario",
+  "fotos": [
+   "https://images.unsplash.com/photo-1776192030922-f0d342487045?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1611223156134-07ade11dfe6a?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1552727131-5fc6af16796d?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": "Del 2 de enero al 15 de marzo y del 24 de marzo al 30 de abril de 2027",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Doble",
+     "Sencilla",
+     "Triple"
+    ],
+    "filas": [
+     [
+      "Plan 7 noches",
+      "$6.439.000",
+      "$9.759.000",
+      "$5.894.000"
+     ]
+    ],
+    "nota": "Incluye: tiquete aéreo, artículo personal, traslados, 7 noches, alimentación y tours según itinerario, asistencia médica (edad máxima 70 años), impuestos hoteleros y fee administrativo."
+   }
+  ]
+ },
+ {
+  "id": "puertoplata",
+  "nombre": "Puerto Plata",
+  "tipo": "int",
+  "regional": false,
+  "resumen": "Puente festivo · República Dominicana · solo adultos",
+  "incluye_corto": "Vuelos Copa desde Medellín, 4 noches todo incluido en Bluebay Villas Doradas, traslados",
+  "fotos": [
+   "https://images.unsplash.com/photo-1602608099803-96718a589bb3?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1617718295766-0f839c2853e7?auto=format&fit=crop&w=700&q=70",
+   "https://images.unsplash.com/photo-1778097866468-d1f0580da2fc?auto=format&fit=crop&w=700&q=70"
+  ],
+  "salidas": [
+   {
+    "titulo": "",
+    "fecha": "29 de octubre al 2 de noviembre · separe su cupo con $1.750.000",
+    "fechas": null,
+    "columnas": [
+     "Opción",
+     "Doble",
+     "Sencilla"
+    ],
+    "filas": [
+     [
+      "Bluebay Villas Doradas (solo adultos)",
+      "$2.999.000",
+      "$3.520.000"
+     ]
+    ],
+    "nota": "Incluye: tiquetes Copa desde Medellín con conexión en Panamá, morral y maleta de cabina de 10 kg, traslados compartidos, 4 noches, alimentación todo incluido, asistencia médica y fee bancario."
+   }
+  ]
+ }
+]

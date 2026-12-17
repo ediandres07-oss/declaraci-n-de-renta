@@ -1,0 +1,106 @@
+"""Conversaciones del asesor 24/7 de las páginas de muestra (17-dic-2026, pedido de WorldPeak).
+
+Cada visitante que escribe al asesor queda guardado como una conversación (por la
+«sesión» que el navegador genera al abrir la página). El dueño de la página las lee
+en /muestra/<slug>/chats con un enlace firmado (sin usuario ni clave guardados aquí).
+"""
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+import re
+from datetime import datetime, timedelta, timezone
+
+from flask import Blueprint, Response, abort, render_template, request
+
+from src.auth import db
+
+MAX_MENSAJES = 200            # por conversación
+_RE_SESION = re.compile(r"^[A-Za-z0-9_-]{8,40}$")
+
+bp = Blueprint("muestra_chats", __name__)
+
+
+class MuestraChat(db.Model):
+    __tablename__ = "muestra_chats"
+    id = db.Column(db.Integer, primary_key=True)
+    slug = db.Column(db.String(60), index=True, nullable=False)
+    sesion = db.Column(db.String(40), index=True, nullable=False)
+    mensajes = db.Column(db.Text, default="[]")     # [{"rol": "user"|"assistant", "texto": "", "t": iso}]
+    n = db.Column(db.Integer, default=0)
+    pagina = db.Column(db.String(200), default="")
+    creada = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
+    ultima = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc), index=True)
+
+
+def token(slug: str) -> str:
+    from src.prospectos import _secreto
+    return hmac.new(_secreto(), ("chats-muestra|" + slug).encode(), hashlib.sha256).hexdigest()[:24]
+
+
+def url_chats(slug: str) -> str:
+    from src.prospectos import URL
+    return f"{URL}/muestra/{slug}/chats?t={token(slug)}"
+
+
+def token_valido(slug: str, t: str | None) -> bool:
+    return bool(t) and hmac.compare_digest(str(t), token(slug))
+
+
+def sesion_valida(s) -> str | None:
+    return s if isinstance(s, str) and _RE_SESION.match(s) else None
+
+
+def guardar(slug: str, sesion: str | None, pregunta: str, respuesta: str, pagina: str = "") -> None:
+    """Agrega la pregunta y la respuesta a la conversación de esa sesión (la crea si no existe)."""
+    sesion = sesion_valida(sesion)
+    if not sesion:
+        return
+    ahora = datetime.now(timezone.utc)
+    chat = MuestraChat.query.filter_by(slug=slug, sesion=sesion).first()
+    if chat is None:
+        chat = MuestraChat(slug=slug, sesion=sesion, mensajes="[]", n=0, pagina=(pagina or "")[:200], creada=ahora)
+        db.session.add(chat)
+    msgs = json.loads(chat.mensajes or "[]")
+    t = ahora.isoformat(timespec="seconds")
+    msgs.append({"rol": "user", "texto": (pregunta or "")[:2000], "t": t})
+    msgs.append({"rol": "assistant", "texto": (respuesta or "")[:4000], "t": t})
+    msgs = msgs[-MAX_MENSAJES:]
+    chat.mensajes = json.dumps(msgs, ensure_ascii=False)
+    chat.n = len(msgs)
+    chat.ultima = ahora
+    db.session.commit()
+
+
+def _hora_col(dt: datetime | None) -> str:
+    if not dt:
+        return ""
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return (dt - timedelta(hours=5)).strftime("%d/%m/%Y %I:%M %p").replace("AM", "a. m.").replace("PM", "p. m.")
+
+
+@bp.get("/muestra/<slug>/chats")
+def ver_chats(slug):
+    from src.agentes_muestra import AGENTES
+    t = request.args.get("t")
+    if slug not in AGENTES or not token_valido(slug, t):
+        abort(404)
+    filas = MuestraChat.query.filter_by(slug=slug).order_by(MuestraChat.ultima.desc()).limit(500).all()
+    chats = []
+    for c in filas:
+        msgs = json.loads(c.mensajes or "[]")
+        for m in msgs:
+            m["hora"] = _hora_col(datetime.fromisoformat(m["t"])) if m.get("t") else ""
+        primera = next((m["texto"] for m in msgs if m["rol"] == "user"), "")
+        chats.append({"id": c.id, "inicio": _hora_col(c.creada), "ultima": _hora_col(c.ultima),
+                      "preguntas": sum(1 for m in msgs if m["rol"] == "user"),
+                      "primera": primera, "mensajes": msgs})
+    html = render_template("muestras/chats_muestra.html", chats=chats, slug=slug,
+                           nombre={"worldpeak": "WorldPeak Travel Agency"}.get(slug, slug))
+    resp = Response(html, mimetype="text/html")
+    resp.headers["X-Robots-Tag"] = "noindex, nofollow"
+    resp.headers["Cache-Control"] = "no-store"
+    resp.headers["Referrer-Policy"] = "no-referrer"
+    return resp
