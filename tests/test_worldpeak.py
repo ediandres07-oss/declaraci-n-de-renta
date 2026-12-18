@@ -173,3 +173,12 @@ def test_autorizacion_queda_guardada_como_prueba(cli):
     assert cons[1]["t"] == "2026-12-17T23:50:00+00:00" and msgs[:2] == cons
     v = cli.get(f"/muestra/worldpeak/chats?t={t}").data.decode()
     assert "autorizó datos 17/12/2026 06:50 p. m." in v and "2 preguntas" in v
+
+
+def test_muy_pronto_sin_recuadro_en_celular(cli):
+    """Emily (17-dic): en el teléfono «Muy pronto» va solito en dorado, sin el recuadro; en el PC igual."""
+    html = cli.get("/muestra/worldpeak").get_data(as_text=True)
+    assert "background:var(--claro);color:#121316" in html            # PC: sigue el botón dorado
+    movil = html[html.index("@media(max-width:640px){.pass-pronto{"):]
+    movil = movil[:movil.index("}}")]
+    assert "background:none" in movil and "background-clip:text" in movil and "border-radius:0" in movil
