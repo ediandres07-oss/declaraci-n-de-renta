@@ -1115,7 +1115,7 @@ v.addEventListener('click',function(){ v.classList.remove('on'); }); addEventLis
 .ia-boton i svg{display:block}
 .ia-boton i::after{content:"";position:absolute;right:-2px;top:-2px;width:8px;height:8px;border-radius:50%;background:#3DDC84;border:2px solid #1E3A6E}
 @media(prefers-reduced-motion:reduce){.ia-boton{animation:none}}
-.ia-panel{position:fixed;right:18px;bottom:88px;z-index:32;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 120px));background:#fff;border:1px solid #E8EAEE;border-radius:22px;box-shadow:0 30px 70px -30px rgba(10,20,40,.55);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s;font-family:Inter,system-ui,sans-serif}
+.ia-panel{position:fixed;right:18px;bottom:88px;z-index:60;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 180px));height:min(540px,calc(100dvh - 180px));background:#fff;border:1px solid #E8EAEE;border-radius:22px;box-shadow:0 30px 70px -30px rgba(10,20,40,.55);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .25s,transform .25s;font-family:Inter,system-ui,sans-serif}
 .ia-panel.on{opacity:1;transform:none;pointer-events:auto}
 .ia-cab{background:#1E3A6E;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px}
 .ia-cab b{display:block;font-size:15px}.ia-cab small{font-size:12px;color:#C9D4EA}

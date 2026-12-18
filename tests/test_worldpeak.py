@@ -136,3 +136,14 @@ def test_pass_muy_pronto(cli):
     assert "Algo especial está por llegar" in pas and "experiencia exclusiva para nuestra comunidad" in pas
     assert 'class="pass-pronto">Muy pronto' in pas and "Descubre · Viaja · Conecta" in pas
     assert "Quiero saber más" not in pas
+
+
+def test_chat_encima_de_la_barra(cli):
+    """En el iPhone la barra de arriba tapaba el encabezado del chat y su X (Emily, 17-dic)."""
+    import re
+    html = cli.get("/muestra/worldpeak").get_data(as_text=True)
+    panel = re.search(r"\.ia-panel\{position:fixed[^}]*\}", html).group(0)
+    nav = re.search(r"\.nav\{position:sticky[^}]*\}", html).group(0)
+    z = lambda s: int(re.search(r"z-index:(\d+)", s).group(1))
+    assert z(panel) > z(nav)
+    assert "100dvh - 180px" in panel
