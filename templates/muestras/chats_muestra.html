@@ -43,7 +43,7 @@ summary .wa{grid-column:1/-1;justify-self:start;background:#E7F8EE;color:#0F7A3D
   <input type="search" id="buscar" placeholder="Buscar un destino o una palabra (Punta Cana, diciembre, niños…)">
   {% for c in chats %}
   <details class="chat" data-texto="{{ c.mensajes|map(attribute='texto')|join(' ')|lower }}">
-    <summary><span class="q">{{ c.primera or 'Sin pregunta' }}</span><span class="h">{{ c.ultima }}</span><span class="n">{{ c.preguntas }} pregunta{{ '' if c.preguntas == 1 else 's' }} · empezó {{ c.inicio }}</span>{% if c.whatsapp %}<a class="wa" href="https://wa.me/57{{ c.whatsapp|replace(' ', '') }}" target="_blank" rel="noopener">WhatsApp {{ c.whatsapp }}</a>{% endif %}</summary>
+    <summary><span class="q">{{ c.primera or 'Sin pregunta' }}</span><span class="h">{{ c.ultima }}</span><span class="n">{{ c.preguntas }} pregunta{{ '' if c.preguntas == 1 else 's' }} · empezó {{ c.inicio }}{% if c.autorizo %} · autorizó datos {{ c.autorizo }}{% endif %}</span>{% if c.whatsapp %}<a class="wa" href="https://wa.me/57{{ c.whatsapp|replace(' ', '') }}" target="_blank" rel="noopener">WhatsApp {{ c.whatsapp }}</a>{% endif %}</summary>
     <div class="hilo">
       {% for m in c.mensajes %}<div class="m {{ m.rol }}">{{ m.texto }}<small>{{ 'Visitante' if m.rol == 'user' else 'Asesor' }} · {{ m.hora }}</small></div>{% endfor %}
     </div>

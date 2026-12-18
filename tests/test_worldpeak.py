@@ -147,3 +147,29 @@ def test_chat_encima_de_la_barra(cli):
     z = lambda s: int(re.search(r"z-index:(\d+)", s).group(1))
     assert z(panel) > z(nav)
     assert "100dvh - 180px" in panel
+
+
+def test_chat_pide_autorizacion_de_datos(cli):
+    """Emily (17-dic): antes de chatear, el asesor pregunta si autoriza el tratamiento de datos."""
+    html = cli.get("/muestra/worldpeak").get_data(as_text=True)
+    assert "¿Autorizas a WORLDPEAK TRAVEL AGENCY S.A.S. para recolectar, almacenar, utilizar y tratar tus datos personales" in html
+    assert "Al responder SÍ, declaras que conoces y aceptas dicha política." in html
+    assert "https://worldpeaktravel.com/politica-de-datos/" in html
+    assert "'Sí, autorizo'" in html and "if(!t||ocupado||!aut()) return;" in html
+    assert "autorizo_datos:aut()" in html
+
+
+def test_autorizacion_queda_guardada_como_prueba(cli):
+    cuerpo = {"contexto": "muestra:worldpeak", "sesion": "prueba-sesion-1", "autorizo_datos": "2026-12-17T23:50:00.000Z",
+              "mensajes": [{"rol": "user", "texto": "¿Cuánto vale Punta Cana?"}]}
+    cli.post("/api/chat", json=cuerpo)
+    cli.post("/api/chat", json=cuerpo)          # la segunda vez no la repite
+    with app.app_context():
+        import json as _j
+        msgs = _j.loads(mc.MuestraChat.query.filter_by(slug="worldpeak", sesion="prueba-sesion-1").one().mensajes)
+        t = mc.token("worldpeak")
+    cons = [m for m in msgs if m.get("consentimiento")]
+    assert [m["texto"] for m in cons] == [mc.AUTORIZACION["worldpeak"], "Sí, autorizo"]
+    assert cons[1]["t"] == "2026-12-17T23:50:00+00:00" and msgs[:2] == cons
+    v = cli.get(f"/muestra/worldpeak/chats?t={t}").data.decode()
+    assert "autorizó datos 17/12/2026 06:50 p. m." in v and "2 preguntas" in v

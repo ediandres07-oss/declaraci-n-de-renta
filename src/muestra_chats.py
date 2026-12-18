@@ -12,7 +12,7 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
-from flask import Blueprint, Response, abort, render_template, request
+from flask import Blueprint, Response, abort, has_request_context, render_template, request
 
 from src.auth import db
 
@@ -20,6 +20,34 @@ MAX_MENSAJES = 200            # por conversación
 _RE_SESION = re.compile(r"^[A-Za-z0-9_-]{8,40}$")
 
 bp = Blueprint("muestra_chats", __name__)
+
+# Pregunta de autorización de datos que el asesor muestra antes de chatear
+# (texto de Emily, WorldPeak, 17-dic-2026). Si el visitante dice «Sí, autorizo»,
+# el navegador manda «autorizo_datos» (fecha ISO) y aquí queda como prueba.
+AUTORIZACION = {
+    "worldpeak": ("¿Autorizas a WORLDPEAK TRAVEL AGENCY S.A.S. para recolectar, almacenar, utilizar y "
+                  "tratar tus datos personales con el fin de gestionar tus solicitudes, cotizaciones, "
+                  "reservas y servicios turísticos, de acuerdo con nuestra Política de Tratamiento de "
+                  "Datos Personales? Al responder SÍ, declaras que conoces y aceptas dicha política."),
+}
+
+
+def _autorizo_del_pedido(ahora: datetime) -> str | None:
+    """Fecha ISO en que el visitante autorizó (la que mandó el navegador, si es creíble)."""
+    if not has_request_context():
+        return None
+    v = (request.get_json(silent=True) or {}).get("autorizo_datos")
+    if not isinstance(v, str) or not v.strip():
+        return None
+    try:
+        dt = datetime.fromisoformat(v.strip().replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        if abs((ahora - dt).total_seconds()) > 400 * 86400:
+            dt = ahora
+    except ValueError:
+        dt = ahora
+    return dt.astimezone(timezone.utc).isoformat(timespec="seconds")
 
 
 class MuestraChat(db.Model):
@@ -64,9 +92,15 @@ def guardar(slug: str, sesion: str | None, pregunta: str, respuesta: str, pagina
         db.session.add(chat)
     msgs = json.loads(chat.mensajes or "[]")
     t = ahora.isoformat(timespec="seconds")
+    autorizo = _autorizo_del_pedido(ahora) if slug in AUTORIZACION else None
+    if autorizo and not any(m.get("consentimiento") for m in msgs):
+        msgs[:0] = [{"rol": "assistant", "texto": AUTORIZACION[slug], "t": autorizo, "consentimiento": True},
+                    {"rol": "user", "texto": "Sí, autorizo", "t": autorizo, "consentimiento": True}]
     msgs.append({"rol": "user", "texto": (pregunta or "")[:2000], "t": t})
     msgs.append({"rol": "assistant", "texto": (respuesta or "")[:4000], "t": t})
-    msgs = msgs[-MAX_MENSAJES:]
+    cons = [m for m in msgs if m.get("consentimiento")]
+    resto = [m for m in msgs if not m.get("consentimiento")]
+    msgs = cons + resto[-(MAX_MENSAJES - len(cons)):]
     chat.mensajes = json.dumps(msgs, ensure_ascii=False)
     chat.n = len(msgs)
     chat.ultima = ahora
@@ -110,9 +144,10 @@ def ver_chats(slug):
         msgs = json.loads(c.mensajes or "[]")
         for m in msgs:
             m["hora"] = _hora_col(datetime.fromisoformat(m["t"])) if m.get("t") else ""
-        primera = next((m["texto"] for m in msgs if m["rol"] == "user"), "")
+        primera = next((m["texto"] for m in msgs if m["rol"] == "user" and not m.get("consentimiento")), "")
         chats.append({"id": c.id, "inicio": _hora_col(c.creada), "ultima": _hora_col(c.ultima),
-                      "preguntas": sum(1 for m in msgs if m["rol"] == "user"),
+                      "preguntas": sum(1 for m in msgs if m["rol"] == "user" and not m.get("consentimiento")),
+                      "autorizo": next((m["hora"] for m in msgs if m.get("consentimiento")), ""),
                       "primera": primera, "mensajes": msgs, "whatsapp": whatsapp_de(msgs)})
     html = render_template("muestras/chats_muestra.html", chats=chats, slug=slug,
                            nombre={"worldpeak": "WorldPeak Travel Agency"}.get(slug, slug))

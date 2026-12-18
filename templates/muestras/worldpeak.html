@@ -1124,7 +1124,7 @@ v.addEventListener('click',function(){ v.classList.remove('on'); }); addEventLis
 .ia-m{max-width:85%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-wrap}
 .ia-m.bot{background:#fff;border:1px solid #E8EAEE;align-self:flex-start;border-bottom-left-radius:6px}
 .ia-m.yo{background:#1E3A6E;color:#fff;align-self:flex-end;border-bottom-right-radius:6px}
-.ia-m.esc{color:#646A74;font-style:italic}
+.ia-m.esc{color:#646A74;font-style:italic}.ia-aut p{margin:0 0 8px}.ia-aut a{color:#1E3A6E;text-decoration:underline}.ia-aut small{display:block;color:#646A74;font-size:12.5px;line-height:1.4}.ia-aut-bot{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ia-aut-bot button{font:600 13.5px Inter,system-ui,sans-serif;border:1px solid #1E3A6E;border-radius:999px;padding:8px 16px;cursor:pointer;background:#1E3A6E;color:#fff}.ia-aut-bot button.no{background:#fff;color:#1E3A6E;border-color:#D6DCE8}.ia-form input:disabled,.ia-form button:disabled{opacity:.5;cursor:not-allowed}
 .ia-sug{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;background:#F6F7F9}
 .ia-sug button{font:500 13px Inter,system-ui,sans-serif;border:1px solid #D6DCE8;background:#fff;color:#1E3A6E;border-radius:999px;padding:6px 10px;cursor:pointer}
 .ia-form{display:flex;gap:8px;padding:10px;border-top:1px solid #E8EAEE;background:#fff}
@@ -1149,12 +1149,28 @@ v.addEventListener('click',function(){ v.classList.remove('on'); }); addEventLis
       fo=document.getElementById('iaForm'), tx=document.getElementById('iaTxt'), sug=document.getElementById('iaSug'), hist=[], ocupado=false;
   var ses=''; try{ ses=sessionStorage.getItem('wpSes')||''; if(!ses){ ses=(crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+Math.random().toString(36).slice(2))).replace(/[^A-Za-z0-9-]/g,'').slice(0,36); sessionStorage.setItem('wpSes',ses);} }catch(e){ ses=Date.now().toString(36)+Math.random().toString(36).slice(2); }
   function burbuja(t,quien){ var d=document.createElement('div'); d.className='ia-m '+quien; d.textContent=t; ms.appendChild(d); ms.scrollTop=ms.scrollHeight; return d; }
-  function abrir(){ p.classList.add('on'); b.setAttribute('aria-expanded','true'); if(!ms.children.length) burbuja('¡Hola! Soy el asesor de WorldPeak. ¿A dónde le gustaría viajar? Le cuento de nuestros planes, precios y fechas.','bot'); setTimeout(function(){tx.focus()},200); }
+  var autT='';
+  function aut(){ if(autT) return autT; try{ return localStorage.getItem('wpkDatos')||''; }catch(e){ return ''; } }
+  function bloquear(si){ tx.disabled=si; fo.querySelector('button').disabled=si; sug.style.display=si?'none':''; }
+  function saludo(){ burbuja('¡Hola! Soy el asesor de WorldPeak. ¿A dónde le gustaría viajar? Le cuento de nuestros planes, precios y fechas.','bot'); }
+  function inicio(){ if(aut()){ saludo(); return; } bloquear(true);
+    var d=document.createElement('div'); d.className='ia-m bot ia-aut';
+    var q=document.createElement('p'); q.append('¿Autorizas a WORLDPEAK TRAVEL AGENCY S.A.S. para recolectar, almacenar, utilizar y tratar tus datos personales con el fin de gestionar tus solicitudes, cotizaciones, reservas y servicios turísticos, de acuerdo con nuestra ');
+    var a=document.createElement('a'); a.href='https://worldpeaktravel.com/politica-de-datos/'; a.target='_blank'; a.rel='noopener'; a.textContent='Política de Tratamiento de Datos Personales'; q.append(a,'?');
+    var n=document.createElement('small'); n.textContent='Al responder SÍ, declaras que conoces y aceptas dicha política.';
+    var bs=document.createElement('div'); bs.className='ia-aut-bot';
+    var si=document.createElement('button'); si.type='button'; si.textContent='Sí, autorizo';
+    var no=document.createElement('button'); no.type='button'; no.className='no'; no.textContent='No';
+    bs.append(si,no); d.append(q,n,bs); ms.appendChild(d); ms.scrollTop=ms.scrollHeight;
+    si.addEventListener('click',function(){ autT=new Date().toISOString(); try{ localStorage.setItem('wpkDatos',autT); }catch(e){} bs.remove(); burbuja('Sí, autorizo','yo'); bloquear(false); saludo(); tx.focus(); });
+    no.addEventListener('click',function(){ bs.remove(); burbuja('No','yo'); burbuja('Entendido. Sin tu autorización no podemos atenderte por este chat. Escríbenos al WhatsApp 323 497 2854 y con gusto te ayudamos.','bot'); });
+  }
+  function abrir(){ p.classList.add('on'); b.setAttribute('aria-expanded','true'); if(!ms.children.length) inicio(); setTimeout(function(){tx.focus()},200); }
   b.addEventListener('click',function(){ p.classList.contains('on')?(p.classList.remove('on'),b.setAttribute('aria-expanded','false')):abrir(); });
   document.getElementById('iaCerrar').addEventListener('click',function(){ p.classList.remove('on'); b.setAttribute('aria-expanded','false'); });
-  function enviar(t){ t=(t||'').trim(); if(!t||ocupado) return; sug.style.display='none'; burbuja(t,'yo'); hist.push({rol:'user',texto:t}); tx.value='';
+  function enviar(t){ t=(t||'').trim(); if(!t||ocupado||!aut()) return; sug.style.display='none'; burbuja(t,'yo'); hist.push({rol:'user',texto:t}); tx.value='';
     ocupado=true; var e=burbuja('Escribiendo…','bot esc');
-    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:hist,contexto:'muestra:worldpeak',sesion:ses})})
+    fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mensajes:hist,contexto:'muestra:worldpeak',sesion:ses,autorizo_datos:aut()})})
       .then(function(r){return r.json()}).then(function(j){ e.remove(); var r=j.respuesta||j.error||'No pude responder. Escríbanos al WhatsApp 323 497 2854.'; burbuja(r,'bot'); if(j.respuesta) hist.push({rol:'assistant',texto:r}); })
       .catch(function(){ e.remove(); burbuja('No pude conectarme. Escríbanos al WhatsApp 323 497 2854.','bot'); })
       .finally(function(){ ocupado=false; }); }
