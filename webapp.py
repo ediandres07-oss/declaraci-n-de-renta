@@ -2345,6 +2345,10 @@ _MUESTRAS = {"central-san-ignacio": "muestras/central_san_ignacio.html",
              "worldpeak-minimal": "muestras/worldpeak_minimal.html",
              "don-jorge": "muestras/don_jorge.html",
              "don-jorge-pedidos": "muestras/don_jorge_pedidos.html",
+             # Don Jorge # 3 (Manrique): carta + panel, y portada para escoger la sede (21-dic-2026)
+             "don-jorge-manrique": "muestras/don_jorge_manrique.html",
+             "don-jorge-manrique-pedidos": "muestras/don_jorge_manrique_pedidos.html",
+             "don-jorge-sedes": "muestras/don_jorge_sedes.html",
              "muska-rooftop": "muestras/muska_rooftop.html",
              "antojos-bello": "muestras/antojos_bello.html",
              # Viva la Birria (carta + CRM) APAGADA por Edison el 5-nov-2026: la ruta lleva al portafolio

@@ -23,6 +23,11 @@ MUESTRAS_MESA = {
                       "plantilla_mesero": "muestras/taco_tabasco_mesero.html",
                       "plantilla_cocina": "muestras/taco_tabasco_cocina.html",
                       "plantilla_caja": "muestras/taco_tabasco_caja.html"},
+    "don-jorge-manrique": {"nombre": "Don Jorge Manrique", "mesas": 15,
+                           "meseros": ["Andrés", "Laura", "Camilo", "Valentina"],
+                           "plantilla_mesero": "muestras/don_jorge_manrique_mesero.html",
+                           "plantilla_cocina": "muestras/don_jorge_manrique_cocina.html",
+                           "plantilla_caja": "muestras/don_jorge_manrique_caja.html"},
     # Restaurante de DEMOSTRACIÓN: productos y precios inventados, sin nombre de cliente (video y campaña)
     "restaurante-demo": {"nombre": "Su restaurante", "mesas": 15,
                          "meseros": ["Andrés", "Laura", "Camilo", "Valentina"],
@@ -407,7 +412,8 @@ def pagina_caja(slug):
 
 
 # --- La carta se instala en el celular como app (PWA) -------------------------------------
-_APP = {"taco-tabasco": ("Taco Tabasco", "#e63946"), "restaurante-demo": ("Su Restaurante", "#f2c84b")}
+_APP = {"taco-tabasco": ("Taco Tabasco", "#e63946"), "restaurante-demo": ("Su Restaurante", "#f2c84b"),
+        "don-jorge-manrique": ("Don Jorge", "#ffd91a")}
 
 
 @bp.get("/muestra/<slug>.webmanifest")
