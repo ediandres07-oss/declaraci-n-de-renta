@@ -30,11 +30,21 @@ def test_fotos_existen(c):
             assert os.path.exists(app.root_path + f), f
 
 
-def test_bandeja_economica_no_se_puede_pedir(c):
+def test_precios_de_los_audios_de_don_jorge(c):
+    """21-dic: Bandeja Económica a 14.000, menús con res y chicharrón, albóndigas del calentado a 18.000."""
     h = c.get("/muestra/" + SLUG).get_data(as_text=True)
     a = re.search(r'<article[^>]*data-nom="Bandeja económica".*?</article>', h, re.S)[0]
-    assert "Precio por confirmar" in a and "disabled" in a
-    assert "Bandeja económica" not in c.get(f"/muestra/{SLUG}-mesero").get_data(as_text=True)
+    assert 'data-p="14000"' in a and "disabled" not in a
+    assert "Proteína a elegir: res, chicharrón," in h and "data-pc=" not in h
+    cal = re.search(r'<article[^>]*data-nom="Calentado paisa".*?</article>', h, re.S)[0]
+    assert 'data-o="Albóndigas" data-p="18000"' in cal and "10000" not in cal
+    assert '"Bandeja económica", 14000]' in c.get(f"/muestra/{SLUG}-mesero").get_data(as_text=True)
+
+
+def test_portada_solo_manrique(c):
+    h = c.get("/muestra/don-jorge-sedes").get_data(as_text=True)
+    assert f'href="/muestra/{SLUG}"' in h and "Bello" not in h and 'href="/muestra/don-jorge"' not in h
+    assert "Cambiar de sede" not in c.get("/muestra/" + SLUG).get_data(as_text=True)
 
 
 def test_app_instalable(c):
