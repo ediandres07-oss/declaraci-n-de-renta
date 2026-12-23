@@ -41,16 +41,20 @@ def test_precios_de_los_audios_de_don_jorge(c):
     assert '"Bandeja económica", 14000]' in c.get(f"/muestra/{SLUG}-mesero").get_data(as_text=True)
 
 
-def test_portada_solo_manrique(c):
+def test_portada_con_las_dos_sedes(c):
+    """23-dic: Edison pidió volver a poner Bello."""
     h = c.get("/muestra/don-jorge-sedes").get_data(as_text=True)
-    assert f'href="/muestra/{SLUG}"' in h and "Bello" not in h and 'href="/muestra/don-jorge"' not in h
-    assert "Cambiar de sede" not in c.get("/muestra/" + SLUG).get_data(as_text=True)
+    assert f'href="/muestra/{SLUG}"' in h and 'href="/muestra/don-jorge"' in h and "Ver la carta de Bello" in h
+    for ruta in (SLUG, "don-jorge"):
+        assert 'href="/muestra/don-jorge-sedes">Cambiar de sede' in c.get("/muestra/" + ruta).get_data(as_text=True)
 
 
 def test_pedidos_llegan_al_whatsapp_de_don_jorge(c):
     """23-dic: Edison pidió el WhatsApp de don Jorge (el de «Pedidos» de su carta), no el de Tributando."""
     h = c.get("/muestra/" + SLUG).get_data(as_text=True)
     assert "const WA='573205405368'" in h and "3332470715" not in h and "llegan a Tributando" not in h
+    b = c.get("/muestra/don-jorge").get_data(as_text=True)
+    assert "const WA='573108226141'" in b and "3332470715" not in b
 
 
 def test_app_instalable(c):
