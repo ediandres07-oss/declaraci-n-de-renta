@@ -47,6 +47,12 @@ def test_portada_solo_manrique(c):
     assert "Cambiar de sede" not in c.get("/muestra/" + SLUG).get_data(as_text=True)
 
 
+def test_pedidos_llegan_al_whatsapp_de_don_jorge(c):
+    """23-dic: Edison pidió el WhatsApp de don Jorge (el de «Pedidos» de su carta), no el de Tributando."""
+    h = c.get("/muestra/" + SLUG).get_data(as_text=True)
+    assert "const WA='573205405368'" in h and "3332470715" not in h and "llegan a Tributando" not in h
+
+
 def test_app_instalable(c):
     assert c.get(f"/muestra/{SLUG}.webmanifest").get_json(force=True)["name"] == "Don Jorge"
 
